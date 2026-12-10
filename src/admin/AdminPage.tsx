@@ -7,7 +7,8 @@ import CrudTab from './CrudTab'
 import MessagesTab from './MessagesTab'
 import SettingsTab from './SettingsTab'
 import PricingTab from './PricingTab'
-import { blogCfg, faqCfg, galleryCfg, legalCfg, servicesCfg, testimonialsCfg } from './configs'
+import { blogCfg, faqCfg, legalCfg, servicesCfg, testimonialsCfg } from './configs'
+import { galleryCfg } from './galleryConfig'
 
 type Gate = 'loading' | 'signedOut' | 'notAdmin' | 'admin' | 'demo'
 const tabs = ['messages', 'services', 'gallery', 'testimonials', 'blog', 'faq', 'legal', 'settings', 'prices'] as const

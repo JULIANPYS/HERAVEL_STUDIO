@@ -8,7 +8,21 @@ export type ServiceRow = Row & {
   includes_en: string[]; includes_es: string[]; image_path: string
 }
 export type TestimonialRow = Row & { author: string; event_label_en: string; event_label_es: string; quote_en: string; quote_es: string; sample?: boolean }
-export type PhotoRow = Row & { image_path: string; caption_en: string; caption_es: string; width: number; height: number }
+export type MediaCategory = 'wedding' | 'bridal_shower' | 'anniversary' | 'quinceanera' | 'babyshower' | 'kids' | 'birthday' | 'invitation' | 'other'
+export const MEDIA_CATEGORIES: MediaCategory[] = ['wedding', 'bridal_shower', 'anniversary', 'quinceanera', 'babyshower', 'kids', 'birthday', 'invitation', 'other']
+/** A face rectangle in fractions of the image (0..1); blur = pixelate it in the public version. */
+export type FaceBox = { x: number; y: number; w: number; h: number; blur: boolean }
+export type PhotoRow = Row & {
+  image_path: string; caption_en: string; caption_es: string; width: number; height: number
+  media_type?: 'image' | 'video'; category?: MediaCategory; thumb_path?: string | null; poster_path?: string | null
+  duration_s?: number | null
+  // admin-only columns (the public cannot read them)
+  original_path?: string | null; source_name?: string | null; source_hash?: string | null; bytes?: number | null
+  has_minors?: boolean; minors_consent?: boolean; faces_blurred?: boolean; faces_reviewed?: boolean; face_boxes?: FaceBox[]
+}
+/** Mirrors the database rule gallery_minors_publish_chk (migration 0005). */
+export const canPublishMedia = (r: Partial<PhotoRow>) =>
+  !r.has_minors || !!r.minors_consent || (r.media_type !== 'video' && !!r.faces_reviewed)
 export type PostRow = Row & {
   slug: string; title_en: string; title_es: string; excerpt_en: string; excerpt_es: string
   body_en: string; body_es: string; cover_path: string; published_at: string

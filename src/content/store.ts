@@ -18,6 +18,11 @@ function sortRows<T extends Row>(table: TableName, rows: T[]): T[] {
     ? String(b[col] ?? '').localeCompare(String(a[col] ?? ''))
     : (a.sort_order ?? 0) - (b.sort_order ?? 0))
 }
+/** Columns the public may read, where the table hides some (gallery_photos, migration 0005). */
+const publicCols: Partial<Record<TableName, string>> = {
+  gallery_photos: 'id,image_path,thumb_path,poster_path,media_type,category,caption_en,caption_es,width,height,duration_s,is_published,sort_order,updated_at',
+}
+
 const isPublic = (table: TableName, r: Row) =>
   table === 'contact_messages' ? false
     : r.is_published !== false && (table !== 'blog_posts' || String(r.published_at ?? '') <= today())
@@ -52,7 +57,7 @@ export async function fetchPublic<K extends TableName>(table: K): Promise<Tables
   if (DEMO) rows = sortRows(table, demoRead(table, defaults[table] as Tables[K][]).filter((r) => isPublic(table, r)))
   else if (!supabase) rows = fallbackPublic(table)
   else {
-    let q = supabase.from(table).select('*').eq('is_published', true)
+    let q = supabase.from(table).select(publicCols[table] ?? '*').eq('is_published', true)
     q = byDate[table] ? q.order(byDate[table]!, { ascending: false }) : q.order('sort_order')
     const { data, error } = await q
     if (error) { console.warn(`${table}: using built-in content`, error.message); rows = fallbackPublic(table) }

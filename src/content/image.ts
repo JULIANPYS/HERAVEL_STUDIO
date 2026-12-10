@@ -8,7 +8,7 @@ const SUPA_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.repl
 /** 'img/…' and 'brand/…' are files shipped with the site; 'site/…' lives in Supabase Storage. */
 export function imageUrl(path: string): string {
   if (!path) return ''
-  if (/^(data:|https?:)/.test(path)) return path
+  if (/^(data:|blob:|https?:)/.test(path)) return path
   if (path.startsWith('site/')) return SUPA_URL ? `${SUPA_URL}/storage/v1/object/public/${BUCKET}/${path}` : ''
   return asset(path)
 }

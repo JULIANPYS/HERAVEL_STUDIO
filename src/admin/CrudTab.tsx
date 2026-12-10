@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { adminDelete, adminList, adminReorder, adminSave, DEMO } from '../content/store'
 import { imageUrl, removeImage, uploadImage } from '../content/image'
+import type { TFunction } from 'i18next'
 import type { Row, TableName } from '../content/types'
 import { areaCls, Badge, Btn, Card, inputCls, labelCls, Status, Toggle } from './ui'
 
 export type FieldDef = {
   name: string                 // column, or base name when i18n (name_en / name_es)
   label: string                // i18n key
-  kind: 'text' | 'textarea' | 'longtext' | 'lines' | 'image' | 'select' | 'date' | 'slug'
+  kind: 'text' | 'textarea' | 'longtext' | 'lines' | 'image' | 'select' | 'date' | 'slug' | 'custom'
   i18n?: boolean
   required?: boolean
   max?: number
@@ -16,6 +17,8 @@ export type FieldDef = {
   options?: { value: string; label: string }[]
   folder?: string              // storage folder for images
   wide?: boolean
+  /** kind 'custom': draws the field itself. reload() re-reads the row after changes saved elsewhere. */
+  render?: (p: { draft: Partial<Row>; set: (k: string, v: unknown) => void; dirty: boolean; reload: () => void }) => ReactNode
 }
 
 export type CrudConfig = {
@@ -24,14 +27,19 @@ export type CrudConfig = {
   hint?: string
   fields: FieldDef[]
   rowTitle: (r: Row) => string
-  rowSub?: (r: Row) => string
+  rowSub?: (r: Row, t: TFunction) => string
   rowImage?: (r: Row) => string
   newRow?: () => Partial<Row>  // omit to disable creating
   canDelete?: boolean
   sortable?: boolean
   publishLabel?: [string, string] // i18n keys for on / off
   noPublish?: boolean            // hide the publish switch (legal pages are always public)
-  bulkUpload?: { folder: string; toRow: (path: string, w: number, h: number) => Partial<Row> }
+  /** Extra block above the list (e.g. the gallery's bulk upload). reload() refreshes the list. */
+  top?: (reload: () => void) => ReactNode
+  /** Returns an i18n key when the row cannot be saved as it is (checked on save and on the publish button). */
+  validate?: (r: Partial<Row>) => string
+  /** Clean-up after deleting a row (files in storage). */
+  onDelete?: (r: Partial<Row>) => Promise<void>
 }
 
 const cols = (f: FieldDef) => (f.i18n ? [`${f.name}_en`, `${f.name}_es`] : [f.name])
@@ -46,7 +54,6 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
   const editor = useRef<HTMLDivElement>(null)
-  const bulkInput = useRef<HTMLInputElement>(null)
 
   const load = async (keep?: string | null) => {
     try {
@@ -83,8 +90,10 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
       if (f.kind === 'slug' && !/^[a-z0-9-]{2,80}$/.test(String(draft[f.name] ?? ''))) return `${t(f.label)}: ${t('adm.slugRule')}`
       for (const c of cs) if (f.max && typeof draft[c] === 'string' && (draft[c] as string).length > f.max) return `${t(f.label)}: ${t('adm.tooLong', { n: f.max })}`
     }
+    const v = cfg.validate?.(draft)
+    if (v) return t(v)
     return ''
-  }, [draft, cfg.fields, t])
+  }, [draft, cfg, t])
 
   const save = async () => {
     if (!draft || invalid) { if (invalid) setMsg({ kind: 'err', text: invalid }); return }
@@ -103,12 +112,15 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
     try {
       await adminDelete(cfg.table, draft.id as string)
       for (const f of cfg.fields) if (f.kind === 'image') await removeImage(String(draft[f.name] ?? ''))
+      await cfg.onDelete?.(draft)
       setDraft(null); setSel(null); setMsg({ kind: 'ok', text: t('adm.deleted') }); await load(null)
     } catch (e) { setMsg({ kind: 'err', text: `${t('adm.saveError')} (${(e as Error).message})` }) }
     setBusy(false)
   }
 
   const togglePublish = async (r: Row) => {
+    const v = cfg.validate?.({ ...r, is_published: !r.is_published })
+    if (v) { setMsg({ kind: 'err', text: t(v) }); return }
     setBusy(true)
     try { await adminSave(cfg.table, { id: r.id, is_published: !r.is_published }); await load() } catch (e) { setMsg({ kind: 'err', text: (e as Error).message }) }
     setBusy(false)
@@ -125,37 +137,16 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
     setBusy(false)
   }
 
-  const bulk = async (files: FileList | null) => {
-    if (!files?.length || !cfg.bulkUpload) return
-    setBusy(true); setMsg({ kind: 'ok', text: t('adm.uploading') })
-    try {
-      const max = Math.max(0, ...(rows ?? []).map((r) => r.sort_order ?? 0))
-      let k = 0
-      for (const f of Array.from(files)) {
-        const up = await uploadImage(f, cfg.bulkUpload.folder)
-        k += 1
-        await adminSave(cfg.table, { ...cfg.bulkUpload.toRow(up.path, up.width, up.height), sort_order: max + k * 10 })
-      }
-      setMsg({ kind: 'ok', text: t('adm.uploaded', { count: k }) }); await load()
-    } catch (e) { setMsg({ kind: 'err', text: `${t('adm.uploadError')} (${(e as Error).message})` }) }
-    setBusy(false)
-    if (bulkInput.current) bulkInput.current.value = ''
-  }
-
   const [pubOn, pubOff] = cfg.publishLabel ?? ['adm.published', 'adm.hidden']
   const canPublish = !cfg.noPublish && (rows?.[0]?.is_published !== undefined || draft?.is_published !== undefined)
 
   return (
+    <div className="grid gap-6">
+    {cfg.top?.(() => load())}
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)]">
       <Card title={t(cfg.title)} hint={cfg.hint && t(cfg.hint)}
         actions={
           <div className="flex flex-wrap gap-2">
-            {cfg.bulkUpload && (
-              <>
-                <input ref={bulkInput} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple className="sr-only" id={`bulk-${cfg.table}`} onChange={(e) => bulk(e.target.files)} />
-                <label htmlFor={`bulk-${cfg.table}`} className="inline-flex min-h-10 cursor-pointer items-center rounded-full bg-gold px-5 text-[14px] font-medium text-carbon hover:bg-gold-deep hover:text-ivory">{t('adm.uploadPhotos')}</label>
-              </>
-            )}
             {cfg.newRow && <Btn kind="primary" onClick={() => guard() && open(cfg.newRow!())}>+ {t('adm.new')}</Btn>}
           </div>
         }>
@@ -172,7 +163,7 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
                       <span className="block truncate text-[15px] font-medium">{cfg.rowTitle(r) || '—'}</span>
                       <span className="mt-0.5 flex items-center gap-2 text-[12.5px] text-carbon/55">
                         {r.is_published !== undefined && !cfg.noPublish && <Badge tone={r.is_published ? 'ok' : 'muted'}>{t(r.is_published ? pubOn : pubOff)}</Badge>}
-                        {cfg.rowSub && <span className="truncate">{cfg.rowSub(r)}</span>}
+                        {cfg.rowSub && <span className="truncate">{cfg.rowSub(r, t)}</span>}
                       </span>
                     </span>
                   </button>
@@ -201,7 +192,9 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
           <Card title={draft.id ? t('adm.edit') : t('adm.new')}
             actions={canPublish && <Toggle on={draft.is_published !== false} onChange={(v) => set('is_published', v)} label={t(draft.is_published !== false ? pubOn : pubOff)} />}>
             <div className="grid gap-6">
-              {cfg.fields.map((f) => <FieldEditor key={f.name} f={f} draft={draft} set={set} />)}
+              {cfg.fields.map((f) => f.kind === 'custom'
+                ? <div key={f.name}>{f.render!({ draft, set, dirty, reload: () => load(draft.id ?? null) })}</div>
+                : <FieldEditor key={f.name} f={f} draft={draft} set={set} />)}
             </div>
             <div className="sticky bottom-3 z-20 mt-8 flex flex-wrap items-center justify-between gap-3 bg-carbon px-4 py-3 text-ivory shadow-2xl">
               <span className={`text-[13.5px] ${msg?.kind === 'err' || invalid ? 'text-[#f0b4a8]' : 'text-gold'}`} role="status">{invalid || msg?.text || (dirty ? t('admin.unsaved') : '')}</span>
@@ -214,6 +207,7 @@ export default function CrudTab({ cfg }: { cfg: CrudConfig }) {
           </Card>
         )}
       </div>
+    </div>
     </div>
   )
 }

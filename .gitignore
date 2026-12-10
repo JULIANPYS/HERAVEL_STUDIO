@@ -4,3 +4,5 @@ dist
 .env.local
 dist-preview
 .dev.vars
+# Fotos y videos de trabajo: se suben desde /admin, no van al repositorio
+FOTOS/

@@ -53,7 +53,7 @@ Casi todo el contenido se edita en **`/admin`** y vive en Supabase. El código s
 |---|---|---|
 | Mensajes | `contact_messages` (estado nuevo/leído/respondido/archivado, notas internas, origen contacto o cotización) | solo admin |
 | Servicios | `site_services` | Inicio y `/services` |
-| Galería | `gallery_photos` + Storage `public-assets/site/gallery/` | `/gallery` |
+| Galería | `gallery_photos` (fotos y videos) + Storage `public-assets/site/gallery/` y originales privados en `media-originals` | `/gallery` |
 | Testimonios | `testimonials` (ocultos hasta publicarlos) | carrusel del Inicio |
 | Blog | `blog_posts` (borrador/publicado, fecha) | `/blog`, `/blog/:slug` |
 | Preguntas | `faqs` | `/faq` |
@@ -63,10 +63,17 @@ Casi todo el contenido se edita en **`/admin`** y vive en Supabase. El código s
 
 Las imágenes se reducen a WebP en el navegador antes de subirlas. Formato de textos largos: línea en blanco = párrafo, `## ` = subtítulo, `- ` = lista, `**negrita**`. En los textos legales, `{email}`, `{legalName}`, `{address}`, etc. se rellenan con "Datos del sitio".
 
+## Galería: cargue masivo y caras de menores
+
+- /admin > Galería > **Cargue masivo**: elige muchos archivos o **Subir carpeta** (la categoría se adivina por el nombre de la carpeta). Las fotos se convierten a WebP (máx. 2000 px) con miniatura de 720 px; los videos (MP4/WebM/MOV, máx. 50 MB) se suben tal cual con una portada. Los archivos repetidos se detectan por su huella (SHA-256) y se omiten.
+- **Menores sin permiso** (interruptores "Aparecen menores" / "Tengo permiso"): las caras se detectan en el navegador con MediaPipe (Google; nada se envía a un servidor) y se pixelan **todas**; el original queda en el bucket privado `media-originals`. La foto queda oculta hasta que alguien pulse **Revisar caras**, corrija (tocar = dejar visible, arrastrar = cubrir una cara no detectada) y guarde.
+- La base de datos hace cumplir la regla (`gallery_minors_publish_chk`): con menores y sin permiso, una foto solo se publica con el pixelado revisado y un video nunca.
+- La carpeta `FOTOS/` está en `.gitignore`.
+
 ## Panel de administración `/admin`
 
 Una sola vez:
-1. Aplica en Supabase (SQL Editor), en orden: `supabase/migrations/0001_init.sql`, `0002_quote_pricing.sql`, `0003_site_content.sql`, `0004_blog_faq_legal.sql`.
+1. Aplica en Supabase (SQL Editor), en orden: `supabase/migrations/0001_init.sql`, `0002_quote_pricing.sql`, `0003_site_content.sql`, `0004_blog_faq_legal.sql`, `0005_media_gallery.sql`.
 2. Supabase > Authentication > Users > **Add user**: tu correo y una contraseña segura (marca "Auto confirm").
 3. SQL Editor: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'TU_CORREO');`
 4. Supabase > Authentication > Sign In / Providers: desactiva **Allow new users to sign up** (así nadie más puede crear cuenta).

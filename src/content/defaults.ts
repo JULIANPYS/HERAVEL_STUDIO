@@ -12,7 +12,7 @@ import { company } from '../legal/company'
 import { SHOW_SAMPLES } from '../sample'
 import { seedFaqs, seedPosts } from './seed'
 import { legalToText } from './legalText'
-import type { FaqRow, LegalRow, MessageRow, PhotoRow, PostRow, ServiceRow, Settings, Tables, TableName, TestimonialRow } from './types'
+import type { FaqRow, LegalRow, MediaCategory, MessageRow, PhotoRow, PostRow, ServiceRow, Settings, Tables, TableName, TestimonialRow } from './types'
 
 const slugOf: Record<string, string> = { babyshowers: 'baby-showers' }
 type SvcKey = keyof typeof en.services.items
@@ -26,10 +26,11 @@ const serviceRows: ServiceRow[] = services.map((s, i) => ({
 }))
 
 type GalKey = keyof typeof en.gallery.items
+const catOf: Record<string, MediaCategory> = { anniversary: 'anniversary', quince: 'quinceanera', babyshower: 'babyshower', kids: 'kids', stationery: 'invitation' }
 const photoRows: PhotoRow[] = gallery.map((p, i) => ({
   id: `ph-${p.key}`, image_path: p.src, width: p.w, height: p.h,
   caption_en: en.gallery.items[p.key as GalKey], caption_es: es.gallery.items[p.key as GalKey],
-  is_published: true, sort_order: (i + 1) * 10,
+  media_type: 'image', category: catOf[p.key] ?? 'wedding', is_published: true, sort_order: (i + 1) * 10,
 }))
 
 // Sample testimonials exist only in development and preview, never as production fallback.

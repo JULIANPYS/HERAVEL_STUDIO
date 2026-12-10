@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-export type LightboxPhoto = { src: string; caption: string }
+export type LightboxPhoto = { src: string; caption: string; video?: boolean; poster?: string }
 
 export default function Lightbox({ photos, index, onClose, onIndex }: { photos: LightboxPhoto[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
   const { t } = useTranslation()
@@ -37,7 +37,9 @@ export default function Lightbox({ photos, index, onClose, onIndex }: { photos: 
         <button ref={closeBtn} type="button" onClick={onClose} className={btn} aria-label={t('gallery.close')}><span aria-hidden className="text-[22px] leading-none">×</span></button>
       </div>
       <figure className="flex min-h-0 flex-1 flex-col items-center justify-center px-3 pb-4 sm:px-20" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
-        <img key={p.src} src={p.src} alt={p.caption} className="lb-in max-h-[calc(100%-48px)] max-w-full object-contain shadow-2xl" />
+        {p.video
+          ? <video key={p.src} src={p.src} poster={p.poster} controls autoPlay playsInline className="lb-in max-h-[calc(100%-48px)] max-w-full bg-black object-contain shadow-2xl" aria-label={p.caption || undefined} />
+          : <img key={p.src} src={p.src} alt={p.caption} className="lb-in max-h-[calc(100%-48px)] max-w-full object-contain shadow-2xl" />}
         <figcaption className="mt-4 text-center font-serif text-[20px] italic text-ivory/85">{p.caption}</figcaption>
       </figure>
       <button type="button" onClick={() => go(-1)} aria-label={t('gallery.prev')} className={`${btn} absolute left-3 top-1/2 hidden -translate-y-1/2 sm:grid`}>←</button>

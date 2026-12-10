@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router'
 import Layout from './Layout'
 import Home from './pages/Home'
@@ -8,12 +8,13 @@ import ContactPage from './pages/ContactPage'
 import LegalPage from './pages/LegalPage'
 import GalleryPage from './pages/GalleryPage'
 import QuotePage from './pages/QuotePage'
-import AdminPage from './admin/AdminPage'
 import BlogPage from './pages/BlogPage'
 import BlogPostPage from './pages/BlogPostPage'
 import FaqPage from './pages/FaqPage'
 
 const PREVIEW = import.meta.env.VITE_PREVIEW === '1'
+// The admin panel is only downloaded when someone opens /admin.
+const AdminPage = lazy(() => import('./admin/AdminPage'))
 
 function AppRoutes() {
   return (
@@ -23,7 +24,7 @@ function AppRoutes() {
         <Route path="services" element={<ServicesPage />} />
         <Route path="gallery" element={<GalleryPage />} />
         <Route path="quote" element={<QuotePage />} />
-        <Route path="admin" element={<AdminPage />} />
+        <Route path="admin" element={<Suspense fallback={<p className="min-h-[80svh] pt-40 text-center text-carbon/60">…</p>}><AdminPage /></Suspense>} />
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />

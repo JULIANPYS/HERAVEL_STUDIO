@@ -20,16 +20,6 @@ export const servicesCfg: CrudConfig = {
   ],
 }
 
-export const galleryCfg: CrudConfig = {
-  table: 'gallery_photos', title: 'adm.tabs.gallery', hint: 'adm.hints.gallery', sortable: true,
-  rowTitle: (r) => s(r, 'caption') || '—', rowSub: (r) => `${r.width}×${r.height}`, rowImage: (r) => String(r.image_path ?? ''),
-  bulkUpload: { folder: 'gallery', toRow: (path, w, h) => ({ image_path: path, width: w, height: h, caption_en: '', caption_es: '', is_published: true }) },
-  fields: [
-    { name: 'image_path', label: 'adm.f.photo', kind: 'image', folder: 'gallery', required: true },
-    { name: 'caption', label: 'adm.f.caption', kind: 'text', i18n: true, max: 160, hint: 'adm.hints.caption' },
-  ],
-}
-
 export const testimonialsCfg: CrudConfig = {
   table: 'testimonials', title: 'adm.tabs.testimonials', hint: 'adm.hints.testimonials', sortable: true,
   rowTitle: (r) => String(r.author ?? ''), rowSub: (r) => s(r, 'event_label'),
