@@ -1,0 +1,89 @@
+# Héravel Event Studio · web
+
+Sitio web (paso 2). Páginas: Inicio `/`, Servicios `/services`, Nosotros `/about`, Contacto `/contact` (react-router). React 19 + Vite + TypeScript + Tailwind CSS v4 + i18next (inglés por defecto, botón EN/ES).
+
+## Comandos
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # genera dist/
+npm run preview  # sirve dist/
+```
+
+`npm run build:preview` (solo Linux/macOS) genera `dist-preview/` con rutas por #hash para vistas previas.
+
+## Cloudflare Pages
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- `public/_redirects` hace que /services, /about y /contact carguen la app (SPA).
+- Node: 20 o superior
+
+## Estructura
+
+- `src/pages/` Home, ServicesPage, AboutPage, ContactPage
+- `src/components/` Header, ParallaxHero (arco que se abre al hacer scroll), ParallaxGallery, Parallax, Approach, About, Contact, Footer
+- `src/useScrollFx.ts` bucle de animación (scroll + mouse) y prefers-reduced-motion
+- `src/i18n/en.json`, `src/i18n/es.json` todos los textos (editar aquí)
+- `public/brand/` logotipos Héravel (webp) · `public/img/` fotografías
+- `public/favicon.svg`, `public/apple-touch-icon.png`
+
+## Formulario de contacto (correo a tu Gmail)
+
+El formulario envía a `functions/api/contact.ts` (Cloudflare Pages Function). Esa función valida, filtra spam (campo trampa + tiempo mínimo), guarda en Supabase si está configurado y envía el correo con Resend (Reply-To = el visitante).
+
+1. Crea una cuenta gratis en https://resend.com **con tu Gmail** y crea una API key.
+   Sin dominio propio, Resend solo puede enviar a la dirección de tu cuenta, que es justo lo que necesitamos.
+2. En Cloudflare Pages > tu proyecto > Settings > Variables and Secrets (Production):
+   - `RESEND_API_KEY` (secreto) = la API key
+   - `CONTACT_TO_EMAIL` = tu Gmail
+   - Opcional: `SUPABASE_URL` y `SUPABASE_ANON_KEY` para guardar copia en la tabla `contact_messages` (requiere aplicar la migración 0001).
+3. Vuelve a desplegar. Prueba enviando el formulario.
+4. Cuando tengas dominio: verifícalo en Resend y añade `CONTACT_FROM_EMAIL="Héravel <hola@tudominio.com>"`.
+
+Prueba local: copia `.dev.vars.example` a `.dev.vars`, rellena y ejecuta `npx wrangler pages dev -- npm run dev`.
+
+## Contenido administrable (todo en la base de datos)
+
+Casi todo el contenido se edita en **`/admin`** y vive en Supabase. El código solo guarda un respaldo que se muestra si la base de datos no responde.
+
+| Pestaña | Tabla | Se ve en |
+|---|---|---|
+| Mensajes | `contact_messages` (estado nuevo/leído/respondido/archivado, notas internas, origen contacto o cotización) | solo admin |
+| Servicios | `site_services` | Inicio y `/services` |
+| Galería | `gallery_photos` + Storage `public-assets/site/gallery/` | `/gallery` |
+| Testimonios | `testimonials` (ocultos hasta publicarlos) | carrusel del Inicio |
+| Blog | `blog_posts` (borrador/publicado, fecha) | `/blog`, `/blog/:slug` |
+| Preguntas | `faqs` | `/faq` |
+| Textos legales | `legal_pages` | `/privacy`, `/terms`, `/cookies`, `/accessibility`, `/legal-notice` |
+| Datos del sitio | `site_settings` (correo, teléfono, WhatsApp, redes, razón social, dirección, textos de portada) | pie de página, Contacto, textos legales, portada |
+| Precios | `quote_pricing` | `/quote` |
+
+Las imágenes se reducen a WebP en el navegador antes de subirlas. Formato de textos largos: línea en blanco = párrafo, `## ` = subtítulo, `- ` = lista, `**negrita**`. En los textos legales, `{email}`, `{legalName}`, `{address}`, etc. se rellenan con "Datos del sitio".
+
+## Panel de administración `/admin`
+
+Una sola vez:
+1. Aplica en Supabase (SQL Editor), en orden: `supabase/migrations/0001_init.sql`, `0002_quote_pricing.sql`, `0003_site_content.sql`, `0004_blog_faq_legal.sql`.
+2. Supabase > Authentication > Users > **Add user**: tu correo y una contraseña segura (marca "Auto confirm").
+3. SQL Editor: `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'TU_CORREO');`
+4. Supabase > Authentication > Sign In / Providers: desactiva **Allow new users to sign up** (así nadie más puede crear cuenta).
+5. En Cloudflare Pages agrega `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (Project Settings > API en Supabase), además de `SUPABASE_URL` y `SUPABASE_ANON_KEY` para que la función guarde los mensajes, y vuelve a desplegar.
+
+La seguridad está en la base de datos (RLS): el público solo lee lo publicado; solo un perfil `admin` puede crear, editar o borrar. `/admin` no aparece en el menú y está excluida de buscadores (`robots.txt` + noindex). En la vista previa hay un botón "Abrir demo" que guarda los cambios solo en la pestaña del navegador.
+
+## Legal y cookies
+
+- Páginas: `/privacy`, `/terms`, `/cookies`, `/accessibility`, `/legal-notice`. Se editan en /admin > Textos legales; `src/legal/en.ts` y `es.ts` son el respaldo y la semilla de 0004 (plantillas para revisión de un abogado en Florida).
+- Datos del negocio en /admin > Datos del sitio. Lo que esté vacío aparece como "pendiente".
+- Banner de cookies: `src/components/CookieBanner.tsx`. Para cargar analítica en el futuro usa `onConsent('analytics', () => ...)` de `src/consent.ts`; nada opcional se carga sin consentimiento.
+- Las tipografías están alojadas en el propio sitio (@fontsource), sin llamadas a Google.
+
+## Pendiente
+
+- Configurar Resend y las variables en Cloudflare (ver arriba).
+- Rellenar en /admin > Datos del sitio: razón social LLC, correo público, redes; dirección cuando exista.
+- Fotografías: generadas con IA en Figma como placeholders de estilo. Reemplazar por fotos reales de eventos cuando existan.
+- Datos de contacto reales (correo, WhatsApp, Instagram) y textos legales.
+- Invitados/RSVP y cronograma: módulos siguientes.

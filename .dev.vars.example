@@ -1,0 +1,7 @@
+# Copia este archivo como .dev.vars para probar en local con: npx wrangler pages dev -- npm run dev
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
+CONTACT_TO_EMAIL=tu-correo@gmail.com
+# CONTACT_FROM_EMAIL=Héravel Web <hola@tudominio.com>
+# SUPABASE_URL=https://xxxx.supabase.co
+# SUPABASE_ANON_KEY=eyJ...
+# SEND_CLIENT_COPY=1   (solo con dominio verificado en Resend)

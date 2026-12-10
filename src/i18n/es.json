@@ -1,0 +1,481 @@
+{
+  "nav": {
+    "services": "Servicios",
+    "approach": "Proceso",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "cta": "Cotizar",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "home": "Inicio",
+    "gallery": "Galería",
+    "quote": "Cotizar",
+    "blog": "Blog",
+    "faq": "Preguntas"
+  },
+  "lang": {
+    "label": "Idioma",
+    "en": "EN",
+    "es": "ES"
+  },
+  "hero": {
+    "title": "Celebraciones creadas con delicadeza",
+    "lead": "Diseñamos y planificamos bodas y los momentos que marcan tu vida, con calma y atención a cada detalle, para que tú solo tengas que vivirlo.",
+    "primary": "Planifica tu celebración",
+    "secondary": "Conoce nuestros servicios",
+    "signature": "con amor, Héravel"
+  },
+  "services": {
+    "title": "Lo que celebramos",
+    "lead": "Cada encuentro empieza con una conversación y se convierte en un día que se siente completamente tuyo.",
+    "more": "Consultar",
+    "items": {
+      "weddings": {
+        "title": "Bodas",
+        "text": "Del primer boceto al último baile: lugar, diseño, proveedores de confianza y una coordinación serena el gran día."
+      },
+      "anniversaries": {
+        "title": "Bodas de oro",
+        "text": "Cincuenta años juntos, celebrados en un encuentro íntimo que cuenta su historia."
+      },
+      "quinceaneras": {
+        "title": "Quinceañeras",
+        "text": "Un rito de paso con estilo y elegancia, del primer vals al último brindis."
+      },
+      "babyshowers": {
+        "title": "Baby showers",
+        "text": "Tardes tranquilas y delicadas para dar la bienvenida a un nuevo integrante."
+      },
+      "kids": {
+        "title": "Cumpleaños infantiles",
+        "text": "Fiestas alegres y bonitas para los más pequeños, pensadas para que los adultos también las disfruten."
+      }
+    }
+  },
+  "approach": {
+    "title": "Cómo trabajamos",
+    "steps": [
+      {
+        "title": "Conversación",
+        "text": "Primero escuchamos: tu historia, tus invitados y lo que quieres sentir ese día."
+      },
+      {
+        "title": "Diseño",
+        "text": "Un concepto cuidado de paleta, flores, papelería y luz, que revisas antes de reservar nada."
+      },
+      {
+        "title": "Planificación",
+        "text": "Presupuesto, proveedores, cronograma e invitados, organizados en un plan claro y tranquilo."
+      },
+      {
+        "title": "Celebración",
+        "text": "El día del evento nos ocupamos de todo, con discreción, para que solo tengas que estar."
+      }
+    ]
+  },
+  "about": {
+    "title": "Un estudio inspirado en la guardiana de las uniones",
+    "p1": "Héravel toma su nombre de Hera, la diosa que protegía el matrimonio y la familia. Su pavo real y su serenidad viven en nuestro símbolo.",
+    "p2": "Llevamos ese mismo cuidado a cada celebración: escuchamos con atención, diseñamos con mesura y cuidamos cada detalle para que el día se sienta tuyo y de nadie más.",
+    "values": [
+      {
+        "title": "Escucha",
+        "text": "Tu historia guía cada decisión."
+      },
+      {
+        "title": "Mesura",
+        "text": "Menos cosas, mejor elegidas."
+      },
+      {
+        "title": "Cuidado",
+        "text": "Cada detalle atendido, de principio a fin."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Cuéntanos sobre tu celebración",
+    "lead": "Compártenos algunos detalles y te contactaremos para agendar una primera conversación.",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "type": "Tipo de evento",
+    "typePlaceholder": "Elige una opción",
+    "types": {
+      "wedding": "Boda",
+      "anniversary": "Bodas de oro",
+      "quinceanera": "Quinceañera",
+      "babyshower": "Baby shower",
+      "kids": "Cumpleaños infantil",
+      "other": "Otro"
+    },
+    "date": "Fecha aproximada",
+    "guests": "Invitados estimados",
+    "message": "Cuéntanos un poco lo que imaginas",
+    "submit": "Enviar solicitud",
+    "sending": "Enviando…",
+    "required": "Por favor completa los campos obligatorios (marcados con *).",
+    "invalidEmail": "Por favor escribe un correo válido.",
+    "thanksTitle": "Gracias, {{name}}",
+    "thanksText": "Recibimos tu mensaje. Te contactaremos muy pronto.",
+    "again": "Enviar otro mensaje",
+    "previewNote": "Vista previa: los mensajes aún no se envían a ningún lugar.",
+    "datePlaceholder": "ej. junio de 2027",
+    "consentLong": "He leído la <privacy>Política de Privacidad</privacy> y acepto que Héravel use mis datos para responder a esta solicitud.",
+    "sendError": "Lo sentimos, no se pudo enviar tu mensaje. Inténtalo de nuevo en un momento.",
+    "other": "Otras formas de contactarnos"
+  },
+  "footer": {
+    "tagline": "Bodas, aniversarios y celebraciones, diseñados con delicadeza.",
+    "explore": "Explorar",
+    "rights": "Todos los derechos reservados.",
+    "legal": "Legal",
+    "cookieSettings": "Preferencias de cookies",
+    "doNotSell": "No vender ni compartir mi información personal",
+    "links": {
+      "privacy": "Privacidad",
+      "terms": "Términos",
+      "cookies": "Cookies",
+      "accessibility": "Accesibilidad",
+      "notice": "Aviso legal"
+    }
+  },
+  "home": {
+    "kicker": "Bodas y celebraciones",
+    "scrollHint": "Desliza",
+    "reveal": "Cada detalle, cuidado con calma",
+    "revealText": "Velas, lino y flores, dispuestos alrededor de las personas que amas.",
+    "galleryTitle": "Momentos compuestos con delicadeza",
+    "galleryText": "Cuidamos las pequeñas cosas que hacen que un día se viva sin prisa: la luz del atardecer, el peso de un lazo, el silencio antes del primer brindis.",
+    "servicesTeaser": "Cinco maneras de celebrar",
+    "viewAll": "Ver todos los servicios",
+    "ctaTitle": "Empecemos con una conversación",
+    "ctaText": "Cuéntanos lo que imaginas. Nosotros nos encargamos del resto, con cuidado.",
+    "aboutLink": "Nuestra historia",
+    "quoteTeaser": "¿Quieres una idea de tu presupuesto?",
+    "quoteTeaserText": "Nuestro cotizador te da un rango aproximado en menos de un minuto.",
+    "quoteCta": "Probar el cotizador"
+  },
+  "servicesPage": {
+    "title": "Nuestros servicios",
+    "lead": "Planificación completa o un solo detalle hermoso: cada celebración se diseña desde cero alrededor de tu historia.",
+    "includes": "De qué nos encargamos",
+    "items": {
+      "weddings": [
+        "Búsqueda y visitas de lugares",
+        "Concepto, paleta y diseño floral",
+        "Selección y contratos de proveedores",
+        "Presupuesto y cronograma",
+        "Coordinación el día del evento"
+      ],
+      "anniversaries": [
+        "Lugar íntimo o celebración en casa",
+        "Mesa de recuerdos con fotos familiares",
+        "Ceremonia de renovación de votos",
+        "Menú y planificación del brindis"
+      ],
+      "quinceaneras": [
+        "Temática y coordinación del vestido",
+        "Puesta en escena del vals y la entrada",
+        "Decoración, iluminación y pastel",
+        "Proveedores de fotografía y música"
+      ],
+      "babyshowers": [
+        "Té en jardín o en casa",
+        "Paleta suave y flores",
+        "Juegos e ideas de recuerdo",
+        "Mesa de dulces y detalles"
+      ],
+      "kids": [
+        "Temática y decoración alegre",
+        "Entretenimiento para cada edad",
+        "Pastel y mesa de dulces",
+        "Un rincón tranquilo para los adultos"
+      ]
+    }
+  },
+  "cookies": {
+    "title": "Tu privacidad",
+    "text": "Solo usamos el almacenamiento necesario para que el sitio funcione. Las cookies opcionales de analítica o marketing están desactivadas salvo que las permitas.",
+    "more": "Política de Cookies",
+    "accept": "Aceptar todas",
+    "reject": "Rechazar opcionales",
+    "customize": "Configurar",
+    "save": "Guardar preferencias",
+    "cat": {
+      "necessary": {
+        "name": "Estrictamente necesarias",
+        "desc": "Recuerdan tu idioma y estas preferencias. Siempre activas."
+      },
+      "analytics": {
+        "name": "Analítica",
+        "desc": "Estadísticas anónimas de visitas. Aún no se usan."
+      },
+      "marketing": {
+        "name": "Marketing",
+        "desc": "Publicidad y redes sociales. No se usan."
+      }
+    }
+  },
+  "legal": {
+    "effective": "Fecha de vigencia",
+    "pending": "pendiente",
+    "template": "Texto de plantilla para revisión de un abogado antes de publicar. Solo visible en desarrollo y vista previa."
+  },
+  "gallery": {
+    "title": "Galería",
+    "lead": "Un vistazo a la atmósfera que nos gusta crear: luz, lino, flores y las personas en el centro de todo.",
+    "sampleNote": "Imágenes de muestra para la vista previa. Se reemplazarán por fotografías de eventos reales de Héravel.",
+    "open": "Abrir foto",
+    "viewer": "Visor de fotos",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "teaser": "De nuestra galería",
+    "viewAll": "Ver la galería",
+    "items": {
+      "ceremony": "Una ceremonia en el jardín al atardecer",
+      "couple": "Caminando hacia la luz de la tarde",
+      "bouquet": "Rosas de jardín y ranúnculos",
+      "table": "Una mesa larga bajo los olivos",
+      "rings": "Anillos sobre un libro antiguo",
+      "cake": "Tres pisos con flores de azúcar",
+      "reception": "Una carpa de mil luces",
+      "anniversary": "Cincuenta años, de la mano",
+      "quince": "La tiara y el primer vals",
+      "stationery": "Papel, cintas y sellos de lacre",
+      "babyshower": "Un té tranquilo en el jardín",
+      "kids": "Coronas, pastel y globos"
+    }
+  },
+  "testimonials": {
+    "title": "Palabras bonitas",
+    "sampleNote": "Testimonios de ejemplo solo para la vista previa. Están ocultos en la web real hasta tener reseñas de clientes reales."
+  },
+  "quote": {
+    "title": "Calcula tu presupuesto",
+    "lead": "Elige algunos detalles y mira al instante un rango aproximado. Envíanoslo y te responderemos con una propuesta a tu medida.",
+    "event": "Tipo de evento",
+    "service": "Nivel de planificación",
+    "style": "Estilo",
+    "guests": "Invitados",
+    "month": "Mes del evento",
+    "peak": "Temporada alta en Florida: las fechas se reservan rápido.",
+    "estimate": "Honorarios estimados de planificación",
+    "disclaimer": "Rango aproximado de nuestros servicios de planificación y diseño. Lugar, catering, flores y demás proveedores se cotizan aparte.",
+    "sampleNote": "Vista previa: los precios son valores de ejemplo.",
+    "sendTitle": "Envíame este presupuesto",
+    "notes": "¿Algo más que debamos saber?",
+    "send": "Enviar presupuesto",
+    "sentTitle": "Presupuesto recibido",
+    "sentText": "Revisaremos tus datos y te responderemos con una propuesta personal en dos días hábiles.",
+    "mailIntro": "Nueva solicitud de presupuesto desde el cotizador de la web.",
+    "services": {
+      "coordination": {
+        "name": "Coordinación del día",
+        "desc": "Tú planificas, nosotros dirigimos el día para que lo disfrutes."
+      },
+      "partial": {
+        "name": "Planificación parcial",
+        "desc": "Diseño, proveedores clave y un cronograma tranquilo."
+      },
+      "full": {
+        "name": "Planificación completa",
+        "desc": "Cada detalle, de la primera idea al último baile."
+      }
+    },
+    "styles": {
+      "intimate": "Íntimo",
+      "classic": "Clásico",
+      "luxury": "De lujo"
+    }
+  },
+  "admin": {
+    "title": "Administración",
+    "password": "Contraseña",
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "demo": "Abrir demo (solo vista previa)",
+    "loginError": "El correo o la contraseña no son correctos.",
+    "notAdmin": "Esta cuenta no tiene acceso de administrador.",
+    "noSupabase": "Supabase aún no está configurado (ver README).",
+    "pricesTitle": "Precios del cotizador",
+    "lastSaved": "Guardado por última vez",
+    "demoNote": "Modo demo: los cambios se guardan solo en esta pestaña para que los pruebes en el cotizador.",
+    "baseTitle": "Tarifa base por evento y nivel de planificación",
+    "baseHint": "Tarifa inicial antes de invitados, estilo y temporada.",
+    "perGuest": "Por invitado",
+    "styleHint": "Multiplicador sobre el total. 100 % = sin cambio.",
+    "rangeTitle": "Rango que ve el cliente",
+    "rangeHint": "El cotizador muestra el estimado menos y más este porcentaje.",
+    "range": "Rango",
+    "currency": "Moneda",
+    "seasonTitle": "Temporada alta",
+    "seasonHint": "Toca los meses con más demanda.",
+    "peakFactor": "Aumento en temporada alta",
+    "guestsHint": "Límites del selector de invitados.",
+    "g": {
+      "min": "Mínimo",
+      "max": "Máximo",
+      "step": "Paso",
+      "default": "Empieza en"
+    },
+    "example": "Ejemplo: boda, planificación parcial, clásico",
+    "unsaved": "Cambios sin guardar",
+    "save": "Guardar precios",
+    "discard": "Descartar",
+    "saved": "Precios guardados. El cotizador ya los usa.",
+    "savedDemo": "Guardado para esta demo. Abre “Cotizar” para verlo.",
+    "saveError": "No se pudo guardar",
+    "errNumbers": "Cada campo necesita un número igual o mayor a 0.",
+    "errRange": "El rango debe ser de 50 % o menos.",
+    "errPeak": "El aumento de temporada alta debe estar entre 0 % y 100 %.",
+    "errGuests": "Revisa los límites de invitados: mínimo < máximo y “empieza en” entre ambos."
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Ideas, inspiración y consejos para organizar tu celebración.",
+    "read": "Leer",
+    "empty": "Muy pronto, nuevas historias.",
+    "back": "Todas las historias",
+    "notFound": "No encontramos esta historia.",
+    "ctaTitle": "¿Organizamos la tuya?"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "lead": "Las preguntas que más nos hacen. Si la tuya no está, escríbenos.",
+    "more": "¿Tienes otra pregunta?"
+  },
+  "adm": {
+    "panel": "Panel de administración",
+    "demoBanner": "Demo: los cambios se guardan solo en esta pestaña del navegador y se ven en la vista previa.",
+    "resetDemo": "Reiniciar demo",
+    "tabs": {
+      "messages": "Mensajes",
+      "services": "Servicios",
+      "gallery": "Galería",
+      "testimonials": "Testimonios",
+      "blog": "Blog",
+      "faq": "Preguntas",
+      "legal": "Textos legales",
+      "settings": "Datos del sitio",
+      "prices": "Precios"
+    },
+    "hints": {
+      "services": "El catálogo que se ve en Inicio y en Servicios. Usa las flechas para cambiar el orden.",
+      "gallery": "Sube varias fotos a la vez; se reducen a WebP en tu navegador antes de subirlas. Las fotos ocultas siguen guardadas.",
+      "testimonials": "Publica solo frases que tus clientes hayan aprobado.",
+      "blog": "Los borradores no se ven. Un artículo publicado aparece desde su fecha de publicación.",
+      "faq": "Se muestran en la página de Preguntas en este orden.",
+      "legal": "Plantillas para revisar con un abogado de Florida. Los marcadores como {email} se rellenan con Datos del sitio.",
+      "messages": "Formulario de contacto y solicitudes de cotización. También te llegan por correo.",
+      "lines": "Un punto por línea.",
+      "imageArch": "Las fotos verticales (4:5) se ven mejor dentro del arco.",
+      "slug": "Identificador corto para los enlaces, por ejemplo weddings.",
+      "slugPost": "Dirección del artículo: /blog/tu-texto",
+      "contactType": "Preselecciona el tipo de evento cuando el visitante pulsa “Consultar”.",
+      "caption": "Se ve al pasar el cursor y en el visor; también la leen los lectores de pantalla.",
+      "format": "Formato: deja una línea en blanco entre párrafos, empieza una línea con “## ” para un subtítulo y con “- ” para un punto de lista. **negrita** para negrita.",
+      "formatShort": "Una línea en blanco inicia un párrafo; “- ” inicia un punto de lista.",
+      "legalFormat": "Formato: línea en blanco = párrafo nuevo, “## ” = subtítulo, “- ” = punto de lista. Marcadores: {brand} {legalName} {address} {email} {phone} {website} {state} {county} {country} {effectiveDate}.",
+      "publishedAt": "Las fechas futuras quedan ocultas hasta ese día.",
+      "effectiveDate": "Se muestra arriba de la página. Actualízala cuando cambie el texto."
+    },
+    "f": {
+      "title": "Título",
+      "summary": "Descripción corta",
+      "includes": "Qué incluye",
+      "image": "Imagen",
+      "slug": "Identificador",
+      "contactType": "Tipo de evento en el formulario",
+      "photo": "Foto",
+      "caption": "Descripción",
+      "author": "Nombre",
+      "eventLabel": "Evento",
+      "quote": "Testimonio",
+      "slugPost": "Dirección (slug)",
+      "excerpt": "Resumen",
+      "body": "Texto",
+      "cover": "Imagen de portada",
+      "publishedAt": "Fecha de publicación",
+      "question": "Pregunta",
+      "answer": "Respuesta",
+      "effectiveDate": "Fecha de vigencia"
+    },
+    "set": {
+      "contact": "Contacto",
+      "contactHint": "Se muestran en el pie de página y en Contacto. Déjalos vacíos para ocultarlos.",
+      "social": "Redes sociales",
+      "socialHint": "Tu usuario o el enlace completo.",
+      "company": "Empresa",
+      "companyHint": "Se usa en el pie de página y en los textos legales. Nunca pongas una dirección de casa.",
+      "hero": "Portada de Inicio",
+      "heroHint": "Déjalo vacío para mantener el texto original.",
+      "f": {
+        "email": "Correo público",
+        "phone": "Teléfono",
+        "whatsapp": "Número de WhatsApp",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "legalName": "Razón social",
+        "address": "Dirección comercial (pendiente)",
+        "city": "Ciudad / zona visible",
+        "website": "Sitio web",
+        "heroTitle_en": "Título · English",
+        "heroTitle_es": "Título · Español",
+        "heroLead_en": "Introducción · English",
+        "heroLead_es": "Introducción · Español"
+      }
+    },
+    "src": {
+      "all": "Todos",
+      "contact": "Contacto",
+      "quote": "Cotización"
+    },
+    "st": {
+      "open": "Abiertos",
+      "new": "Nuevo",
+      "read": "Leído",
+      "replied": "Respondido",
+      "archived": "Archivado",
+      "all": "Todos"
+    },
+    "new": "Nuevo",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "publish": "Publicar",
+    "hide": "Ocultar",
+    "published": "Publicado",
+    "hidden": "Oculto",
+    "draft": "Borrador",
+    "up": "Subir",
+    "down": "Bajar",
+    "empty": "Todavía no hay nada aquí.",
+    "pick": "Elige un elemento de la lista o crea uno nuevo.",
+    "pickMessage": "Elige un mensaje para leerlo.",
+    "required": "obligatorio",
+    "slugRule": "solo minúsculas, números y guiones",
+    "tooLong": "máximo {{n}} caracteres",
+    "saved": "Guardado. La web ya está actualizada.",
+    "savedDemo": "Guardado en esta demo.",
+    "saveError": "No se pudo guardar",
+    "loadError": "No se pudo cargar",
+    "deleted": "Eliminado.",
+    "deleteConfirm": "¿Eliminar este elemento? No se puede deshacer.",
+    "discardConfirm": "Tienes cambios sin guardar. ¿Descartarlos?",
+    "uploadPhotos": "Subir fotos",
+    "uploadImage": "Subir imagen",
+    "replaceImage": "Cambiar imagen",
+    "uploading": "Subiendo…",
+    "uploaded": "{{count}} foto(s) subida(s).",
+    "uploadError": "No se pudo subir",
+    "noMessages": "No hay mensajes con este filtro.",
+    "phone": "Teléfono",
+    "notes": "Notas internas",
+    "notesHint": "Solo las ves tú.",
+    "reply": "Responder por correo",
+    "status": "Estado",
+    "saveNotes": "Guardar notas",
+    "save": "Guardar"
+  }
+}

@@ -1,0 +1,41 @@
+// Starting content for FAQ and blog. The database is seeded with the same text (migration 0004),
+// and the website falls back to it only when the database cannot be reached.
+
+export const seedFaqs = [
+  { q_en: 'How far in advance should we book?', q_es: '¿Con cuánta anticipación debemos reservar?',
+    a_en: 'For weddings we recommend 9 to 14 months, especially for spring dates. Smaller celebrations such as baby showers or birthdays can be planned in 6 to 10 weeks. Write to us even if your date is close: we will tell you honestly what is possible.',
+    a_es: 'Para bodas recomendamos entre 9 y 14 meses, sobre todo en fechas de primavera. Celebraciones más pequeñas como baby showers o cumpleaños se pueden organizar en 6 a 10 semanas. Escríbenos aunque tu fecha esté cerca: te diremos con sinceridad qué es posible.' },
+  { q_en: 'Which areas do you cover?', q_es: '¿En qué zonas trabajan?',
+    a_en: 'We are based in Broward County and plan events throughout South Florida, including Miami-Dade and Palm Beach. Destination events elsewhere are possible on request.',
+    a_es: 'Estamos en el condado de Broward y organizamos eventos en todo el sur de Florida, incluidos Miami-Dade y Palm Beach. Eventos en otros destinos son posibles bajo consulta.' },
+  { q_en: 'Is the online estimate a final price?', q_es: '¿La cotización en línea es un precio final?',
+    a_en: 'No. It is an approximate range to help you plan. After a first conversation we send a written proposal with a fixed fee for our planning and design services.',
+    a_es: 'No. Es un rango aproximado para ayudarte a planificar. Después de una primera conversación enviamos una propuesta por escrito con una tarifa fija para nuestros servicios de planificación y diseño.' },
+  { q_en: 'Do supplier costs come on top of your fee?', q_es: '¿Los costos de proveedores son aparte de su tarifa?',
+    a_en: 'Yes. Venue, catering, flowers, music and other suppliers are paid separately. We help you choose them, negotiate and keep the overall budget under control.',
+    a_es: 'Sí. El lugar, el catering, las flores, la música y otros proveedores se pagan por separado. Te ayudamos a elegirlos, negociar y mantener el presupuesto general bajo control.' },
+  { q_en: 'How do we reserve our date?', q_es: '¿Cómo reservamos nuestra fecha?',
+    a_en: 'Your date is reserved once the service agreement is signed and the deposit is paid. Sending the contact form or the estimate does not reserve a date.',
+    a_es: 'Tu fecha queda reservada cuando se firma el contrato de servicio y se paga el depósito. Enviar el formulario de contacto o la cotización no reserva la fecha.' },
+  { q_en: 'Can you help with only part of the planning?', q_es: '¿Pueden ayudar solo con una parte de la organización?',
+    a_en: 'Of course. Besides full planning we offer partial planning and day-of coordination, so you can choose the level of support you need.',
+    a_es: 'Claro. Además de la organización completa ofrecemos organización parcial y coordinación del día del evento, para que elijas el nivel de acompañamiento que necesitas.' },
+  { q_en: 'Do you plan bilingual events?', q_es: '¿Organizan eventos bilingües?',
+    a_en: 'Yes. We work in English and Spanish, and we can prepare invitations, programs and signage in both languages.',
+    a_es: 'Sí. Trabajamos en inglés y español, y podemos preparar invitaciones, programas y señalización en ambos idiomas.' },
+]
+
+export const seedPosts = [
+  { slug: 'wedding-planning-timeline', cover_path: 'img/g-ceremonia.webp', published_at: '2026-12-01',
+    title_en: 'A calm wedding timeline, month by month', title_es: 'Un cronograma de boda sin prisas, mes a mes',
+    excerpt_en: 'What to decide first, what can wait, and how to keep the year before your wedding enjoyable.',
+    excerpt_es: 'Qué decidir primero, qué puede esperar y cómo disfrutar el año antes de tu boda.',
+    body_en: '## Twelve months before\n\nChoose your date range, guest count and overall budget. These three decisions shape everything else, so give them time.\n\n- Visit two or three venues\n- Reserve your planner and photographer\n- Start a shared folder for ideas\n\n## Six months before\n\nSend save-the-dates, book music and florals, and begin the design of your stationery.\n\n## The final month\n\nConfirm numbers with every supplier and hand the details to your coordinator. From here, your only job is to enjoy it.',
+    body_es: '## Doce meses antes\n\nElige el rango de fechas, el número de invitados y el presupuesto general. Estas tres decisiones definen todo lo demás, así que dales tiempo.\n\n- Visita dos o tres lugares\n- Reserva a tu organizadora y a tu fotógrafo\n- Crea una carpeta compartida de ideas\n\n## Seis meses antes\n\nEnvía los save the date, reserva la música y las flores y empieza el diseño de la papelería.\n\n## El último mes\n\nConfirma los números con cada proveedor y entrega los detalles a tu coordinadora. Desde aquí, tu único trabajo es disfrutar.' },
+  { slug: 'golden-anniversary-ideas', cover_path: 'img/aniversarios.webp', published_at: '2026-11-20',
+    title_en: 'Five gentle ideas for a golden anniversary', title_es: 'Cinco ideas delicadas para unas bodas de oro',
+    excerpt_en: 'Ways to tell fifty years of a shared story without losing the intimacy of the day.',
+    excerpt_es: 'Formas de contar cincuenta años de historia compartida sin perder la intimidad del día.',
+    body_en: '## Tell the story\n\nA table of family photographs, one for each decade, lets guests walk through the years together.\n\n## Renew the vows\n\nA short ceremony, with grandchildren as attendants, is often the most moving moment of the day.\n\n## Recreate a detail\n\nThe original wedding cake, the first song or a flower from the bouquet can return, fifty years later.',
+    body_es: '## Contar la historia\n\nUna mesa de fotos familiares, una por cada década, permite recorrer los años juntos.\n\n## Renovar los votos\n\nUna ceremonia breve, con los nietos como acompañantes, suele ser el momento más emotivo del día.\n\n## Recrear un detalle\n\nEl pastel de la boda original, la primera canción o una flor del ramo pueden volver, cincuenta años después.' },
+]

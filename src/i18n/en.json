@@ -1,0 +1,481 @@
+{
+  "nav": {
+    "services": "Services",
+    "approach": "Approach",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Get a quote",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Home",
+    "gallery": "Gallery",
+    "quote": "Get a quote",
+    "blog": "Journal",
+    "faq": "FAQ"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "EN",
+    "es": "ES"
+  },
+  "hero": {
+    "title": "Celebrations composed with grace",
+    "lead": "We design and plan weddings and life's milestone moments with calm, quiet attention to every detail, so all you have to do is be present.",
+    "primary": "Plan your celebration",
+    "secondary": "Explore our services",
+    "signature": "with love, Héravel"
+  },
+  "services": {
+    "title": "What we celebrate",
+    "lead": "Every gathering begins with a conversation and grows into a day that feels entirely your own.",
+    "more": "Ask about this",
+    "items": {
+      "weddings": {
+        "title": "Weddings",
+        "text": "From the first sketch to the last dance: venue, design, trusted suppliers and serene coordination on the day."
+      },
+      "anniversaries": {
+        "title": "Golden anniversaries",
+        "text": "Fifty years together, honoured with an intimate gathering that tells your story."
+      },
+      "quinceaneras": {
+        "title": "Quinceañeras",
+        "text": "A rite of passage styled with elegance, from the first waltz to the final toast."
+      },
+      "babyshowers": {
+        "title": "Baby showers",
+        "text": "Gentle, unhurried afternoons to welcome a new arrival among the people you love."
+      },
+      "kids": {
+        "title": "Children's birthdays",
+        "text": "Playful, beautiful parties for little ones, designed so the grown-ups enjoy them too."
+      }
+    }
+  },
+  "approach": {
+    "title": "How we work",
+    "steps": [
+      {
+        "title": "Conversation",
+        "text": "We listen first: your story, your guests, the feeling you want the day to hold."
+      },
+      {
+        "title": "Design",
+        "text": "A considered concept of palette, florals, paper and light, shared with you before anything is booked."
+      },
+      {
+        "title": "Planning",
+        "text": "Budget, suppliers, timeline and guest list, organised in one calm, clear plan."
+      },
+      {
+        "title": "Celebration",
+        "text": "On the day we take care of everything, quietly, so you can simply be there."
+      }
+    ]
+  },
+  "about": {
+    "title": "A studio named after the guardian of unions",
+    "p1": "Héravel takes its name from Hera, the goddess who watched over marriage and family. Her peacock and her serenity live in our symbol.",
+    "p2": "We bring that same care to every celebration: listening closely, designing with restraint and looking after each detail so the day feels like yours, not like anyone else's.",
+    "values": [
+      {
+        "title": "Listening",
+        "text": "Your story leads every decision."
+      },
+      {
+        "title": "Restraint",
+        "text": "Fewer, finer things, chosen with intent."
+      },
+      {
+        "title": "Care",
+        "text": "Every detail looked after, start to finish."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Tell us about your celebration",
+    "lead": "Share a few details and we will be in touch to arrange a first conversation.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "type": "Type of event",
+    "typePlaceholder": "Choose one",
+    "types": {
+      "wedding": "Wedding",
+      "anniversary": "Golden anniversary",
+      "quinceanera": "Quinceañera",
+      "babyshower": "Baby shower",
+      "kids": "Children's birthday",
+      "other": "Something else"
+    },
+    "date": "Approximate date",
+    "guests": "Estimated guests",
+    "message": "Tell us a little about what you imagine",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "required": "Please complete the required fields (marked with *).",
+    "invalidEmail": "Please enter a valid email address.",
+    "thanksTitle": "Thank you, {{name}}",
+    "thanksText": "Your message has been received. We will be in touch soon.",
+    "again": "Send another message",
+    "previewNote": "Preview: messages are not sent anywhere yet.",
+    "datePlaceholder": "e.g. June 2027",
+    "consentLong": "I have read the <privacy>Privacy Policy</privacy> and agree that Héravel may use my details to reply to this enquiry.",
+    "sendError": "Sorry, your message could not be sent. Please try again in a moment.",
+    "other": "Other ways to reach us"
+  },
+  "footer": {
+    "tagline": "Weddings, milestones and celebrations, designed with grace.",
+    "explore": "Explore",
+    "rights": "All rights reserved.",
+    "legal": "Legal",
+    "cookieSettings": "Cookie settings",
+    "doNotSell": "Do Not Sell or Share My Personal Information",
+    "links": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies",
+      "accessibility": "Accessibility",
+      "notice": "Legal notice"
+    }
+  },
+  "home": {
+    "kicker": "Weddings & celebrations",
+    "scrollHint": "Scroll",
+    "reveal": "Every detail, held with care",
+    "revealText": "Candlelight, linen and flowers, composed around the people you love.",
+    "galleryTitle": "Moments, gently composed",
+    "galleryText": "We look after the small things that make a day feel unhurried: the light at dusk, the weight of a ribbon, the quiet before the first toast.",
+    "servicesTeaser": "Five ways to celebrate",
+    "viewAll": "View all services",
+    "ctaTitle": "Let’s begin with a conversation",
+    "ctaText": "Tell us what you imagine. We will take it from there, with care.",
+    "aboutLink": "Our story",
+    "quoteTeaser": "Curious about your budget?",
+    "quoteTeaserText": "Our estimate calculator gives you an approximate range in under a minute.",
+    "quoteCta": "Try the calculator"
+  },
+  "servicesPage": {
+    "title": "Our services",
+    "lead": "Full planning or a single beautiful detail: each celebration is designed from scratch around your story.",
+    "includes": "What we take care of",
+    "items": {
+      "weddings": [
+        "Venue search and visits",
+        "Concept, palette and floral design",
+        "Supplier selection and contracts",
+        "Budget and timeline",
+        "Day-of coordination"
+      ],
+      "anniversaries": [
+        "Intimate venue or at-home setting",
+        "Story table with family photographs",
+        "Renewal of vows ceremony",
+        "Menu and toast planning"
+      ],
+      "quinceaneras": [
+        "Theme and dress coordination",
+        "Waltz and grand entrance staging",
+        "Décor, lighting and cake",
+        "Photography and music suppliers"
+      ],
+      "babyshowers": [
+        "Garden or home tea setting",
+        "Gentle palette and florals",
+        "Games and keepsake ideas",
+        "Sweets table and favours"
+      ],
+      "kids": [
+        "Theme and playful styling",
+        "Entertainment for every age",
+        "Cake and sweets table",
+        "A calm corner for the grown-ups"
+      ]
+    }
+  },
+  "cookies": {
+    "title": "Your privacy",
+    "text": "We use only the storage needed for this site to work. Optional analytics or marketing cookies are off unless you allow them.",
+    "more": "Cookie Policy",
+    "accept": "Accept all",
+    "reject": "Reject optional",
+    "customize": "Customize",
+    "save": "Save choices",
+    "cat": {
+      "necessary": {
+        "name": "Strictly necessary",
+        "desc": "Remember your language and these choices. Always on."
+      },
+      "analytics": {
+        "name": "Analytics",
+        "desc": "Anonymous visit statistics. Not used yet."
+      },
+      "marketing": {
+        "name": "Marketing",
+        "desc": "Advertising and social media. Not used."
+      }
+    }
+  },
+  "legal": {
+    "effective": "Effective date",
+    "pending": "pending",
+    "template": "Template text for review by a licensed attorney before publication. Visible only in development and preview."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "lead": "A glimpse of the atmosphere we love to create: light, linen, flowers and the people at the centre of it all.",
+    "sampleNote": "Sample images for the preview. They will be replaced with photographs of real Héravel events.",
+    "open": "Open photo",
+    "viewer": "Photo viewer",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "teaser": "From our gallery",
+    "viewAll": "View the gallery",
+    "items": {
+      "ceremony": "A garden ceremony at golden hour",
+      "couple": "Walking into the evening light",
+      "bouquet": "Garden roses and ranunculus",
+      "table": "A long table under the olive trees",
+      "rings": "Rings resting on an old book",
+      "cake": "Three tiers with sugar flowers",
+      "reception": "A tent of a thousand lights",
+      "anniversary": "Fifty years, hand in hand",
+      "quince": "The tiara and the first waltz",
+      "stationery": "Paper, ribbon and wax seals",
+      "babyshower": "A gentle garden tea",
+      "kids": "Crowns, cake and balloons"
+    }
+  },
+  "testimonials": {
+    "title": "Kind words",
+    "sampleNote": "Sample testimonials for the preview only. They are hidden on the live site until real client reviews are added."
+  },
+  "quote": {
+    "title": "Plan your estimate",
+    "lead": "Choose a few details and see an approximate range instantly. Send it to us and we will reply with a tailored proposal.",
+    "event": "Type of event",
+    "service": "Level of planning",
+    "style": "Style",
+    "guests": "Guests",
+    "month": "Month of the event",
+    "peak": "High season in Florida: dates book quickly.",
+    "estimate": "Estimated planning fee",
+    "disclaimer": "Approximate range for our planning and design services. Venue, catering, flowers and other suppliers are quoted separately.",
+    "sampleNote": "Preview: prices are sample values.",
+    "sendTitle": "Send me this estimate",
+    "notes": "Anything else we should know?",
+    "send": "Send estimate",
+    "sentTitle": "Estimate received",
+    "sentText": "We will review your details and reply with a personal proposal within two business days.",
+    "mailIntro": "New estimate request from the website calculator.",
+    "services": {
+      "coordination": {
+        "name": "Day-of coordination",
+        "desc": "You plan, we run the day so you can enjoy it."
+      },
+      "partial": {
+        "name": "Partial planning",
+        "desc": "Design, key suppliers and a calm timeline."
+      },
+      "full": {
+        "name": "Full planning",
+        "desc": "Every detail, from the first idea to the last dance."
+      }
+    },
+    "styles": {
+      "intimate": "Intimate",
+      "classic": "Classic",
+      "luxury": "Luxury"
+    }
+  },
+  "admin": {
+    "title": "Studio admin",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "demo": "Open demo (preview only)",
+    "loginError": "Email or password is not correct.",
+    "notAdmin": "This account does not have admin access.",
+    "noSupabase": "Supabase is not configured yet (see README).",
+    "pricesTitle": "Quote calculator prices",
+    "lastSaved": "Last saved",
+    "demoNote": "Demo mode: changes are kept only in this browser tab so you can try them in the calculator.",
+    "baseTitle": "Base fee by event and planning level",
+    "baseHint": "Starting fee before guests, style and season.",
+    "perGuest": "Per guest",
+    "styleHint": "Multiplier applied to the total. 100% = no change.",
+    "rangeTitle": "Range shown to clients",
+    "rangeHint": "The calculator shows the estimate minus and plus this percentage.",
+    "range": "Range",
+    "currency": "Currency",
+    "seasonTitle": "High season",
+    "seasonHint": "Tap the months with higher demand.",
+    "peakFactor": "High-season increase",
+    "guestsHint": "Limits of the guest slider.",
+    "g": {
+      "min": "Minimum",
+      "max": "Maximum",
+      "step": "Step",
+      "default": "Starts at"
+    },
+    "example": "Example: wedding, partial planning, classic",
+    "unsaved": "Unsaved changes",
+    "save": "Save prices",
+    "discard": "Discard",
+    "saved": "Prices saved. The calculator uses them now.",
+    "savedDemo": "Saved for this demo. Open “Get a quote” to see it.",
+    "saveError": "Could not save",
+    "errNumbers": "Every field needs a number of 0 or more.",
+    "errRange": "The range must be 50% or less.",
+    "errPeak": "The high-season increase must be between 0% and 100%.",
+    "errGuests": "Check the guest limits: minimum < maximum, and “starts at” between them."
+  },
+  "blog": {
+    "title": "Journal",
+    "lead": "Ideas, inspiration and gentle advice for planning your celebration.",
+    "read": "Read",
+    "empty": "New stories are on their way.",
+    "back": "All stories",
+    "notFound": "We could not find this story.",
+    "ctaTitle": "Shall we plan yours?"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "lead": "The questions we hear most often. If yours is not here, write to us.",
+    "more": "Still have a question?"
+  },
+  "adm": {
+    "panel": "Admin panel",
+    "demoBanner": "Demo: changes stay in this browser tab and show on the preview site.",
+    "resetDemo": "Reset demo",
+    "tabs": {
+      "messages": "Messages",
+      "services": "Services",
+      "gallery": "Gallery",
+      "testimonials": "Testimonials",
+      "blog": "Journal",
+      "faq": "FAQ",
+      "legal": "Legal texts",
+      "settings": "Site details",
+      "prices": "Prices"
+    },
+    "hints": {
+      "services": "The catalogue shown on Home and on Services. Use the arrows to change the order.",
+      "gallery": "Upload several photos at once; they are resized to WebP in your browser before upload. Hidden photos stay saved.",
+      "testimonials": "Only publish quotes your clients have approved.",
+      "blog": "Drafts are not visible. A post appears on its publication date once published.",
+      "faq": "Shown on the FAQ page in this order.",
+      "legal": "Templates for review by a Florida attorney. Placeholders like {email} are filled with Site details.",
+      "messages": "Contact form and quote requests. They are also emailed to you.",
+      "lines": "One item per line.",
+      "imageArch": "Portrait photos (4:5) look best inside the arch.",
+      "slug": "Short id used in links, e.g. weddings.",
+      "slugPost": "Web address of the post: /blog/your-text",
+      "contactType": "Pre-selects the event type when the visitor clicks “Ask about this”.",
+      "caption": "Shown on hover and in the viewer; also read aloud by screen readers.",
+      "format": "Format: leave a blank line between paragraphs, start a line with “## ” for a subtitle and with “- ” for a list item. **bold** for bold.",
+      "formatShort": "A blank line starts a new paragraph; “- ” starts a list item.",
+      "legalFormat": "Format: blank line = new paragraph, “## ” = subtitle, “- ” = list item. Placeholders: {brand} {legalName} {address} {email} {phone} {website} {state} {county} {country} {effectiveDate}.",
+      "publishedAt": "Future dates stay hidden until that day.",
+      "effectiveDate": "Shown at the top of the page. Update it when the text changes."
+    },
+    "f": {
+      "title": "Title",
+      "summary": "Short description",
+      "includes": "What it includes",
+      "image": "Image",
+      "slug": "Identifier",
+      "contactType": "Event type in the form",
+      "photo": "Photo",
+      "caption": "Caption",
+      "author": "Name",
+      "eventLabel": "Event",
+      "quote": "Quote",
+      "slugPost": "Address (slug)",
+      "excerpt": "Summary",
+      "body": "Text",
+      "cover": "Cover image",
+      "publishedAt": "Publication date",
+      "question": "Question",
+      "answer": "Answer",
+      "effectiveDate": "Effective date"
+    },
+    "set": {
+      "contact": "Contact",
+      "contactHint": "Shown in the footer and on the Contact page. Leave empty to hide.",
+      "social": "Social media",
+      "socialHint": "Your username or the full link.",
+      "company": "Business",
+      "companyHint": "Used in the footer and the legal pages. Never enter a home address.",
+      "hero": "Home page cover",
+      "heroHint": "Leave empty to keep the default text.",
+      "f": {
+        "email": "Public email",
+        "phone": "Phone",
+        "whatsapp": "WhatsApp number",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "legalName": "Legal business name",
+        "address": "Business address (pending)",
+        "city": "City / area shown",
+        "website": "Website",
+        "heroTitle_en": "Title · English",
+        "heroTitle_es": "Title · Español",
+        "heroLead_en": "Intro · English",
+        "heroLead_es": "Intro · Español"
+      }
+    },
+    "src": {
+      "all": "All",
+      "contact": "Contact",
+      "quote": "Quote"
+    },
+    "st": {
+      "open": "Open",
+      "new": "New",
+      "read": "Read",
+      "replied": "Replied",
+      "archived": "Archived",
+      "all": "All"
+    },
+    "new": "New",
+    "edit": "Edit",
+    "delete": "Delete",
+    "publish": "Publish",
+    "hide": "Hide",
+    "published": "Published",
+    "hidden": "Hidden",
+    "draft": "Draft",
+    "up": "Move up",
+    "down": "Move down",
+    "empty": "Nothing here yet.",
+    "pick": "Choose an item from the list, or create a new one.",
+    "pickMessage": "Choose a message to read it.",
+    "required": "required",
+    "slugRule": "only lowercase letters, numbers and hyphens",
+    "tooLong": "maximum {{n}} characters",
+    "saved": "Saved. The website is up to date.",
+    "savedDemo": "Saved in this demo.",
+    "saveError": "Could not save",
+    "loadError": "Could not load",
+    "deleted": "Deleted.",
+    "deleteConfirm": "Delete this item? This cannot be undone.",
+    "discardConfirm": "You have unsaved changes. Discard them?",
+    "uploadPhotos": "Upload photos",
+    "uploadImage": "Upload image",
+    "replaceImage": "Replace image",
+    "uploading": "Uploading…",
+    "uploaded": "{{count}} photo(s) uploaded.",
+    "uploadError": "Upload failed",
+    "noMessages": "No messages with this filter.",
+    "phone": "Phone",
+    "notes": "Internal notes",
+    "notesHint": "Only visible to you.",
+    "reply": "Reply by email",
+    "status": "Status",
+    "saveNotes": "Save notes",
+    "save": "Save"
+  }
+}
