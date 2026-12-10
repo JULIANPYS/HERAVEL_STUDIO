@@ -11,7 +11,10 @@
     "gallery": "Gallery",
     "quote": "Get a quote",
     "blog": "Journal",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "login": "Sign in",
+    "portal": "My portal",
+    "panel": "Admin"
   },
   "lang": {
     "label": "Language",
@@ -361,7 +364,8 @@
       "faq": "FAQ",
       "legal": "Legal texts",
       "settings": "Site details",
-      "prices": "Prices"
+      "prices": "Prices",
+      "clients": "Clients"
     },
     "hints": {
       "services": "The catalogue shown on Home and on Services. Use the arrows to change the order.",
@@ -479,7 +483,56 @@
     "reply": "Reply by email",
     "status": "Status",
     "saveNotes": "Save notes",
-    "save": "Save"
+    "save": "Save",
+    "cl": {
+      "events": "Events",
+      "eventsHint": "Each event has its own private portal.",
+      "newEvent": "New event",
+      "noEvents": "No events yet. Create the first one.",
+      "titlePh": "e.g. Wedding of Sofía & Mateo",
+      "create": "Create event",
+      "draftNote": "It starts “In preparation”. Activation rules (contract, deposit, guardian for minors) apply when you change the status.",
+      "created": "Event created.",
+      "statusHint": "Clients see this status in their portal.",
+      "viewPortal": "See the portal as the client",
+      "access": "Portal access",
+      "accessHint": "Only the people listed here can enter this event’s portal.",
+      "noClients": "Nobody has access yet.",
+      "invite": "Invite a client",
+      "name": "Name",
+      "language": "Email language",
+      "roleLabel": "Access",
+      "role": {
+        "owner": "Owner",
+        "collaborator": "Collaborator"
+      },
+      "inviteBtn": "Invite and give access",
+      "inviteNote": "Creates the account if needed and gives you a personal link.",
+      "ready": "Account ready for {{email}}.",
+      "readyExisting": "{{email}} already had an account: access added.",
+      "emailed": "We emailed the link. You can also send it by WhatsApp.",
+      "sendYourself": "Send this personal link by WhatsApp or email. It expires in 24 hours.",
+      "link": "Personal link",
+      "copy": "Copy link",
+      "copied": "Link copied.",
+      "linkNote": "Do not post this link publicly: it opens the account. If it expires, the client uses “Forgot password?”.",
+      "waText": "Hello! This is your private link to the Héravel portal to plan your event:",
+      "linkedNoInvite": "Access added. The invitation service is not configured yet, so tell the client to use “Forgot password?” at /login.",
+      "remove": "Remove access",
+      "removeConfirm": "Remove {{email}}’s access to this event? The account is kept.",
+      "lastIn": "last visit {{d}}",
+      "neverIn": "has not signed in",
+      "pending": "invitation pending",
+      "demoOnly": "In the preview this needs the database; it will work once Supabase is connected.",
+      "errNoAccount": "That email has no account yet. Set SUPABASE_SECRET_KEY in Cloudflare (see README) or create it in Supabase › Authentication › Users › Invite user, then try again.",
+      "errDate": "To leave “In preparation” the event needs a date.",
+      "errContract": "To move forward, record the signed contract first.",
+      "errPartners": "A wedding needs both partners’ names.",
+      "errHonoree": "This event needs the guest of honour’s name and age.",
+      "errGuardian": "For a minor, add a parent or guardian as contract holder first.",
+      "errDeposit": "To confirm, the 50 % deposit must be recorded (or waived).",
+      "errMigration": "The database is missing migration 0006_client_portal.sql. Run it in Supabase › SQL Editor."
+    }
   },
   "media": {
     "title": "Bulk upload: photos and videos",
@@ -554,5 +607,243 @@
     "remove": "Remove box {{n}}",
     "legendBlur": "Pixelated",
     "legendKeep": "Stays visible"
+  },
+  "auth": {
+    "title": "Client portal",
+    "intro": "Sign in to plan your celebration with us: guests, timeline and music in one place.",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Enter the email we use with you. We will send you a link to choose a new password.",
+    "sendLink": "Send link",
+    "backToSignIn": "Back to sign in",
+    "resetSent": "If that email has a Héravel account, a link is on its way. Check your inbox and spam folder.",
+    "tooMany": "Too many attempts. Please wait a minute and try again.",
+    "notConfirmed": "Your account is not activated yet. Open the invitation email we sent you.",
+    "noAccount": "Not a client yet? Your access arrives by email when you book with us.",
+    "contactUs": "Write to us",
+    "demoClient": "Try the client portal (preview only)",
+    "pwTitle": "Choose your password",
+    "pwIntro": "You are signed in as",
+    "pwNew": "New password",
+    "pwConfirm": "Repeat the password",
+    "pwRule": "At least 8 characters. A short phrase is easy to remember and hard to guess.",
+    "pwSave": "Save password",
+    "pwShort": "The password needs at least 8 characters.",
+    "pwMismatch": "The two passwords do not match.",
+    "pwSaved": "Password saved. Taking you to your portal…",
+    "pwSame": "That is already your password. Choose a different one.",
+    "pwWeak": "That password is too easy to guess. Try a longer one.",
+    "pwError": "We could not save the password",
+    "linkInvalid": "This link has expired or was already used. Ask for a new one and it will reach your email in a minute.",
+    "newLink": "Send me a new link"
+  },
+  "portal": {
+    "kicker": "Your celebration",
+    "tabs": {
+      "overview": "Overview",
+      "event": "My event",
+      "guests": "Guests",
+      "timeline": "Timeline",
+      "music": "Music",
+      "payments": "Payments"
+    },
+    "dateTbd": "Date to be confirmed",
+    "adminView": "You are viewing this portal as admin.",
+    "backToAdmin": "Back to the admin panel",
+    "demoBanner": "Preview: changes are kept only in this browser tab.",
+    "pickEvent": "Choose event",
+    "changePassword": "Change password",
+    "noEventTitle": "Your portal is almost ready",
+    "noEvent": "We are preparing your event. As soon as your planner links it to your account you will see it here.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "saved": "Saved.",
+    "deleted": "Deleted.",
+    "deleteConfirm": "Delete this item? This cannot be undone.",
+    "search": "Search by name, email or phone",
+    "status": {
+      "draft": "In preparation",
+      "contracted": "Contract signed",
+      "active": "Confirmed",
+      "completed": "Celebrated",
+      "cancelled": "Cancelled"
+    },
+    "type": {
+      "wedding": "Wedding",
+      "50th_anniversary": "Golden anniversary",
+      "quinceanera": "Quinceañera / Sweet 16",
+      "kids_birthday": "Children's birthday",
+      "baby_shower": "Baby shower",
+      "custom": "Other celebration"
+    },
+    "ov": {
+      "countdown": "Countdown",
+      "days": "days to go",
+      "today": "Today!",
+      "seats": "seats confirmed",
+      "rsvpLine": "{{a}} attending · {{p}} pending · {{d}} declined",
+      "manageGuests": "Manage guests",
+      "seePayments": "See payments",
+      "nextTitle": "Where to start",
+      "nextHint": "Three steps that help us most in the weeks before your celebration.",
+      "step": {
+        "event": "Check your event details",
+        "guests": "Add your guest list",
+        "timeline": "Sketch the timeline"
+      },
+      "stepHint": {
+        "event": "Names, venue and the theme you dream of.",
+        "guests": "Seats, children and dietary needs.",
+        "timeline": "Key moments; we refine it with you."
+      }
+    },
+    "ev": {
+      "hint": "These details help us prepare everything. Date, time and type are set by your planner.",
+      "fixedNote": "Need to change the date, time or type? Write to your planner.",
+      "type": "Type",
+      "date": "Date",
+      "time": "Time",
+      "status": "Status",
+      "title": "Event name",
+      "partner_one_full_name": "Partner one (full name)",
+      "partner_two_full_name": "Partner two (full name)",
+      "honoree_full_name": "Guest of honour (full name)",
+      "public_display_name": "Name on invitations (e.g. “Sofía & Mateo”)",
+      "guest_estimate": "Estimated guests",
+      "venue_custom_name": "Venue",
+      "city": "City",
+      "venue_address": "Venue address",
+      "theme": "Theme, colours and style",
+      "officiant_name": "Officiant",
+      "officiant_notes": "Ceremony notes",
+      "rsvp_deadline": "RSVP deadline"
+    },
+    "guests": {
+      "hint": "Each invitation can include several seats. Each one gets a personal RSVP code.",
+      "add": "Add guest",
+      "empty": "No guests yet. Start with your closest family.",
+      "name": "Name on the invitation",
+      "phone": "Phone / WhatsApp",
+      "email": "Email",
+      "adults": "Adult seats",
+      "kids": "Children seats",
+      "invitation": "Invitation",
+      "channel": "Send by",
+      "rsvp": "Response",
+      "confAdults": "Adults attending",
+      "confKids": "Children attending",
+      "diet": "Allergies or dietary needs",
+      "seats": "Adults {{a}} · Children {{k}}",
+      "code": "Code",
+      "invitations": "Invitations",
+      "totalSeats": "Seats invited",
+      "confirmedSeats": "Seats confirmed"
+    },
+    "inv": {
+      "virtual": "Digital",
+      "physical": "Printed"
+    },
+    "ch": {
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    },
+    "rsvp": {
+      "pending": "Pending",
+      "attending": "Attending",
+      "declined": "Not attending"
+    },
+    "timeline": {
+      "hint": "Your ideas for the day. Your planner will review times with the vendors.",
+      "add": "Add moment",
+      "empty": "No moments yet.",
+      "what": "Moment",
+      "day": "Day",
+      "category": "Type",
+      "start": "Starts",
+      "end": "Ends",
+      "responsible": "Who is in charge (optional)",
+      "notes": "Notes"
+    },
+    "day": {
+      "-1": "Day before",
+      "0": "Celebration day",
+      "1": "Day after"
+    },
+    "cat": {
+      "vendor_setup": "Set-up",
+      "ceremony": "Ceremony",
+      "reception": "Reception",
+      "entertainment": "Entertainment",
+      "teardown": "Wrap-up",
+      "other": "Other"
+    },
+    "music": {
+      "hint": "The songs that matter to you, moment by moment.",
+      "add": "Add song",
+      "empty": "No songs yet.",
+      "moment": "Moment",
+      "song": "Song",
+      "artist": "Artist",
+      "link": "Link (https://…)",
+      "notes": "Notes",
+      "listen": "Listen"
+    },
+    "moment": {
+      "entrance": "Entrance",
+      "toast": "Toast",
+      "birthday_song": "Birthday song",
+      "dinner": "Dinner",
+      "first_dance": "First dance",
+      "waltz": "Waltz",
+      "cake": "Cake",
+      "closing": "Closing",
+      "other": "Other"
+    },
+    "pay": {
+      "hint": "Your planner keeps this up to date. Questions about a payment? Write to us.",
+      "itemsTitle": "Your plan",
+      "paymentsTitle": "Payments received",
+      "total": "Total",
+      "paid": "Paid",
+      "balance": "Balance",
+      "deposit": "50 % deposit",
+      "met": "received",
+      "pending": "pending",
+      "none": "Your planner has not added the plan yet.",
+      "noPayments": "No payments recorded yet.",
+      "paidOf": "{{p}} paid of {{t}}",
+      "dueBy": "due {{d}}",
+      "depositBadge": "Deposit"
+    },
+    "budget": {
+      "venue": "Venue",
+      "catering": "Catering",
+      "cake_desserts": "Cake & desserts",
+      "flowers_decor": "Flowers & décor",
+      "music_entertainment": "Music & entertainment",
+      "photo_video": "Photo & video",
+      "invitations": "Invitations",
+      "ceremony": "Ceremony",
+      "custom": "Other"
+    },
+    "method": {
+      "cash": "Cash",
+      "bank_transfer": "Bank transfer",
+      "card": "Card",
+      "check": "Check",
+      "other": "Other"
+    },
+    "err": {
+      "generic": "We could not save it",
+      "seats": "Confirmed seats cannot be more than the seats invited.",
+      "seatsPositive": "Each invitation needs at least one seat.",
+      "name": "Write the full name (at least 2 letters).",
+      "email": "Check the email address.",
+      "url": "The link must start with https://",
+      "forbidden": "Your account cannot change this. Write to your planner.",
+      "title": "The event needs a name."
+    }
   }
 }

@@ -5,3 +5,4 @@ CONTACT_TO_EMAIL=tu-correo@gmail.com
 # SUPABASE_URL=https://xxxx.supabase.co
 # SUPABASE_ANON_KEY=eyJ...
 # SEND_CLIENT_COPY=1   (solo con dominio verificado en Resend)
+# SUPABASE_SECRET_KEY=   (solo en tu .dev.vars local, que no va a git; en Cloudflare como Secret)

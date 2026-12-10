@@ -11,7 +11,10 @@
     "gallery": "Galería",
     "quote": "Cotizar",
     "blog": "Blog",
-    "faq": "Preguntas"
+    "faq": "Preguntas",
+    "login": "Ingresar",
+    "portal": "Mi portal",
+    "panel": "Panel"
   },
   "lang": {
     "label": "Idioma",
@@ -361,7 +364,8 @@
       "faq": "Preguntas",
       "legal": "Textos legales",
       "settings": "Datos del sitio",
-      "prices": "Precios"
+      "prices": "Precios",
+      "clients": "Clientes"
     },
     "hints": {
       "services": "El catálogo que se ve en Inicio y en Servicios. Usa las flechas para cambiar el orden.",
@@ -479,7 +483,56 @@
     "reply": "Responder por correo",
     "status": "Estado",
     "saveNotes": "Guardar notas",
-    "save": "Guardar"
+    "save": "Guardar",
+    "cl": {
+      "events": "Eventos",
+      "eventsHint": "Cada evento tiene su propio portal privado.",
+      "newEvent": "Nuevo evento",
+      "noEvents": "Aún no hay eventos. Crea el primero.",
+      "titlePh": "p. ej. Boda de Sofía & Mateo",
+      "create": "Crear evento",
+      "draftNote": "Empieza “En preparación”. Las reglas de activación (contrato, anticipo, tutor para menores) aplican cuando cambias el estado.",
+      "created": "Evento creado.",
+      "statusHint": "El cliente ve este estado en su portal.",
+      "viewPortal": "Ver el portal como el cliente",
+      "access": "Acceso al portal",
+      "accessHint": "Solo las personas de esta lista pueden entrar al portal de este evento.",
+      "noClients": "Nadie tiene acceso todavía.",
+      "invite": "Invitar a un cliente",
+      "name": "Nombre",
+      "language": "Idioma del correo",
+      "roleLabel": "Acceso",
+      "role": {
+        "owner": "Titular",
+        "collaborator": "Colaborador"
+      },
+      "inviteBtn": "Invitar y dar acceso",
+      "inviteNote": "Crea la cuenta si hace falta y te da un enlace personal.",
+      "ready": "Cuenta lista para {{email}}.",
+      "readyExisting": "{{email}} ya tenía cuenta: se agregó el acceso.",
+      "emailed": "Enviamos el enlace por correo. También puedes mandarlo por WhatsApp.",
+      "sendYourself": "Envía este enlace personal por WhatsApp o correo. Vence en 24 horas.",
+      "link": "Enlace personal",
+      "copy": "Copiar enlace",
+      "copied": "Enlace copiado.",
+      "linkNote": "No publiques este enlace: abre la cuenta. Si vence, el cliente usa “¿Olvidaste tu contraseña?”.",
+      "waText": "¡Hola! Este es tu enlace privado al portal de Héravel para planear tu evento:",
+      "linkedNoInvite": "Acceso agregado. El servicio de invitaciones aún no está configurado: dile al cliente que use “¿Olvidaste tu contraseña?” en /login.",
+      "remove": "Quitar acceso",
+      "removeConfirm": "¿Quitar el acceso de {{email}} a este evento? La cuenta se conserva.",
+      "lastIn": "última visita {{d}}",
+      "neverIn": "no ha ingresado",
+      "pending": "invitación pendiente",
+      "demoOnly": "En la vista previa esto necesita la base de datos; funcionará cuando Supabase esté conectado.",
+      "errNoAccount": "Ese correo aún no tiene cuenta. Configura SUPABASE_SECRET_KEY en Cloudflare (ver README) o créala en Supabase › Authentication › Users › Invite user y vuelve a intentarlo.",
+      "errDate": "Para salir de “En preparación” el evento necesita fecha.",
+      "errContract": "Para avanzar, registra primero el contrato firmado.",
+      "errPartners": "Una boda necesita el nombre de ambos novios.",
+      "errHonoree": "Este evento necesita el nombre y la edad del homenajeado.",
+      "errGuardian": "Para un menor, agrega primero al padre, madre o tutor como titular del contrato.",
+      "errDeposit": "Para confirmar, registra el anticipo del 50 % (o la excepción).",
+      "errMigration": "A la base de datos le falta la migración 0006_client_portal.sql. Ejecútala en Supabase › SQL Editor."
+    }
   },
   "media": {
     "title": "Cargue masivo de fotos y videos",
@@ -554,5 +607,243 @@
     "remove": "Quitar recuadro {{n}}",
     "legendBlur": "Se pixela",
     "legendKeep": "Queda visible"
+  },
+  "auth": {
+    "title": "Portal de clientes",
+    "intro": "Ingresa para planear tu celebración con nosotros: invitados, cronograma y música en un solo lugar.",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "forgotTitle": "Recupera tu contraseña",
+    "forgotIntro": "Escribe el correo con el que trabajamos contigo. Te enviaremos un enlace para elegir una contraseña nueva.",
+    "sendLink": "Enviar enlace",
+    "backToSignIn": "Volver a ingresar",
+    "resetSent": "Si ese correo tiene cuenta en Héravel, el enlace ya va en camino. Revisa tu bandeja de entrada y la de spam.",
+    "tooMany": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+    "notConfirmed": "Tu cuenta aún no está activada. Abre el correo de invitación que te enviamos.",
+    "noAccount": "¿Aún no eres cliente? Tu acceso llega por correo cuando contratas con nosotros.",
+    "contactUs": "Escríbenos",
+    "demoClient": "Probar el portal del cliente (solo vista previa)",
+    "pwTitle": "Elige tu contraseña",
+    "pwIntro": "Ingresaste como",
+    "pwNew": "Contraseña nueva",
+    "pwConfirm": "Repite la contraseña",
+    "pwRule": "Mínimo 8 caracteres. Una frase corta es fácil de recordar y difícil de adivinar.",
+    "pwSave": "Guardar contraseña",
+    "pwShort": "La contraseña necesita al menos 8 caracteres.",
+    "pwMismatch": "Las dos contraseñas no coinciden.",
+    "pwSaved": "Contraseña guardada. Te llevamos a tu portal…",
+    "pwSame": "Esa ya es tu contraseña. Elige otra.",
+    "pwWeak": "Esa contraseña es muy fácil de adivinar. Prueba una más larga.",
+    "pwError": "No pudimos guardar la contraseña",
+    "linkInvalid": "Este enlace venció o ya se usó. Pide uno nuevo y llegará a tu correo en un minuto.",
+    "newLink": "Enviarme un enlace nuevo"
+  },
+  "portal": {
+    "kicker": "Tu celebración",
+    "tabs": {
+      "overview": "Resumen",
+      "event": "Mi evento",
+      "guests": "Invitados",
+      "timeline": "Cronograma",
+      "music": "Música",
+      "payments": "Pagos"
+    },
+    "dateTbd": "Fecha por confirmar",
+    "adminView": "Estás viendo este portal como administrador.",
+    "backToAdmin": "Volver al panel",
+    "demoBanner": "Vista previa: los cambios se guardan solo en esta pestaña.",
+    "pickEvent": "Elegir evento",
+    "changePassword": "Cambiar contraseña",
+    "noEventTitle": "Tu portal está casi listo",
+    "noEvent": "Estamos preparando tu evento. En cuanto tu planner lo vincule a tu cuenta lo verás aquí.",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "saved": "Guardado.",
+    "deleted": "Eliminado.",
+    "deleteConfirm": "¿Eliminar este elemento? No se puede deshacer.",
+    "search": "Buscar por nombre, correo o teléfono",
+    "status": {
+      "draft": "En preparación",
+      "contracted": "Contrato firmado",
+      "active": "Confirmado",
+      "completed": "Celebrado",
+      "cancelled": "Cancelado"
+    },
+    "type": {
+      "wedding": "Boda",
+      "50th_anniversary": "Bodas de oro",
+      "quinceanera": "Quinceañera / Sweet 16",
+      "kids_birthday": "Cumpleaños infantil",
+      "baby_shower": "Baby shower",
+      "custom": "Otra celebración"
+    },
+    "ov": {
+      "countdown": "Cuenta regresiva",
+      "days": "días",
+      "today": "¡Hoy!",
+      "seats": "puestos confirmados",
+      "rsvpLine": "{{a}} asisten · {{p}} pendientes · {{d}} no asisten",
+      "manageGuests": "Gestionar invitados",
+      "seePayments": "Ver pagos",
+      "nextTitle": "Por dónde empezar",
+      "nextHint": "Tres pasos que más nos ayudan en las semanas previas a tu celebración.",
+      "step": {
+        "event": "Revisa los datos de tu evento",
+        "guests": "Agrega tu lista de invitados",
+        "timeline": "Esboza el cronograma"
+      },
+      "stepHint": {
+        "event": "Nombres, lugar y la temática que sueñas.",
+        "guests": "Puestos, niños y necesidades de alimentación.",
+        "timeline": "Momentos clave; lo afinamos contigo."
+      }
+    },
+    "ev": {
+      "hint": "Estos datos nos ayudan a preparar todo. La fecha, la hora y el tipo los define tu planner.",
+      "fixedNote": "¿Necesitas cambiar la fecha, la hora o el tipo? Escríbele a tu planner.",
+      "type": "Tipo",
+      "date": "Fecha",
+      "time": "Hora",
+      "status": "Estado",
+      "title": "Nombre del evento",
+      "partner_one_full_name": "Novio / pareja 1 (nombre completo)",
+      "partner_two_full_name": "Novia / pareja 2 (nombre completo)",
+      "honoree_full_name": "Homenajeado/a (nombre completo)",
+      "public_display_name": "Nombre en las invitaciones (p. ej. “Sofía & Mateo”)",
+      "guest_estimate": "Invitados estimados",
+      "venue_custom_name": "Lugar",
+      "city": "Ciudad",
+      "venue_address": "Dirección del lugar",
+      "theme": "Temática, colores y estilo",
+      "officiant_name": "Oficiante",
+      "officiant_notes": "Notas de la ceremonia",
+      "rsvp_deadline": "Fecha límite para confirmar"
+    },
+    "guests": {
+      "hint": "Cada invitación puede incluir varios puestos. Cada una recibe un código personal para confirmar.",
+      "add": "Agregar invitado",
+      "empty": "Aún no hay invitados. Empieza por tu familia más cercana.",
+      "name": "Nombre en la invitación",
+      "phone": "Teléfono / WhatsApp",
+      "email": "Correo",
+      "adults": "Puestos de adultos",
+      "kids": "Puestos de niños",
+      "invitation": "Invitación",
+      "channel": "Enviar por",
+      "rsvp": "Respuesta",
+      "confAdults": "Adultos que asisten",
+      "confKids": "Niños que asisten",
+      "diet": "Alergias o alimentación especial",
+      "seats": "Adultos {{a}} · Niños {{k}}",
+      "code": "Código",
+      "invitations": "Invitaciones",
+      "totalSeats": "Puestos invitados",
+      "confirmedSeats": "Puestos confirmados"
+    },
+    "inv": {
+      "virtual": "Digital",
+      "physical": "Impresa"
+    },
+    "ch": {
+      "whatsapp": "WhatsApp",
+      "email": "Correo"
+    },
+    "rsvp": {
+      "pending": "Pendiente",
+      "attending": "Asiste",
+      "declined": "No asiste"
+    },
+    "timeline": {
+      "hint": "Tus ideas para el día. Tu planner revisará los horarios con los proveedores.",
+      "add": "Agregar momento",
+      "empty": "Aún no hay momentos.",
+      "what": "Momento",
+      "day": "Día",
+      "category": "Tipo",
+      "start": "Empieza",
+      "end": "Termina",
+      "responsible": "Quién se encarga (opcional)",
+      "notes": "Notas"
+    },
+    "day": {
+      "-1": "Día anterior",
+      "0": "Día de la celebración",
+      "1": "Día siguiente"
+    },
+    "cat": {
+      "vendor_setup": "Montaje",
+      "ceremony": "Ceremonia",
+      "reception": "Recepción",
+      "entertainment": "Entretenimiento",
+      "teardown": "Cierre",
+      "other": "Otro"
+    },
+    "music": {
+      "hint": "Las canciones que importan para ti, momento a momento.",
+      "add": "Agregar canción",
+      "empty": "Aún no hay canciones.",
+      "moment": "Momento",
+      "song": "Canción",
+      "artist": "Artista",
+      "link": "Enlace (https://…)",
+      "notes": "Notas",
+      "listen": "Escuchar"
+    },
+    "moment": {
+      "entrance": "Entrada",
+      "toast": "Brindis",
+      "birthday_song": "Cumpleaños",
+      "dinner": "Cena",
+      "first_dance": "Primer baile",
+      "waltz": "Vals",
+      "cake": "Pastel",
+      "closing": "Cierre",
+      "other": "Otro"
+    },
+    "pay": {
+      "hint": "Tu planner mantiene esto al día. ¿Dudas con un pago? Escríbenos.",
+      "itemsTitle": "Tu plan",
+      "paymentsTitle": "Pagos recibidos",
+      "total": "Total",
+      "paid": "Pagado",
+      "balance": "Saldo",
+      "deposit": "Anticipo 50 %",
+      "met": "recibido",
+      "pending": "pendiente",
+      "none": "Tu planner aún no ha cargado el plan.",
+      "noPayments": "Aún no hay pagos registrados.",
+      "paidOf": "{{p}} pagado de {{t}}",
+      "dueBy": "vence {{d}}",
+      "depositBadge": "Anticipo"
+    },
+    "budget": {
+      "venue": "Lugar",
+      "catering": "Banquete",
+      "cake_desserts": "Pastel y postres",
+      "flowers_decor": "Flores y decoración",
+      "music_entertainment": "Música y entretenimiento",
+      "photo_video": "Foto y video",
+      "invitations": "Invitaciones",
+      "ceremony": "Ceremonia",
+      "custom": "Otro"
+    },
+    "method": {
+      "cash": "Efectivo",
+      "bank_transfer": "Transferencia",
+      "card": "Tarjeta",
+      "check": "Cheque",
+      "other": "Otro"
+    },
+    "err": {
+      "generic": "No pudimos guardarlo",
+      "seats": "Los puestos confirmados no pueden ser más que los invitados.",
+      "seatsPositive": "Cada invitación necesita al menos un puesto.",
+      "name": "Escribe el nombre completo (mínimo 2 letras).",
+      "email": "Revisa el correo.",
+      "url": "El enlace debe empezar por https://",
+      "forbidden": "Tu cuenta no puede cambiar esto. Escríbele a tu planner.",
+      "title": "El evento necesita un nombre."
+    }
   }
 }

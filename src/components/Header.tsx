@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import LangToggle from './LangToggle'
 import { asset } from '../asset'
+import { useAuth } from '../auth/useAuth'
 
 import { routes, navKeys } from '../routes'
 
@@ -12,6 +13,9 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
+  // "Sign in" for visitors; once signed in it becomes "My portal" (clients) or "Admin" (Héravel team).
+  const { role } = useAuth()
+  const account = role === 'admin' ? { to: '/admin', label: t('nav.panel') } : role === 'client' ? { to: '/portal', label: t('nav.portal') } : { to: '/login', label: t('nav.login') }
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
@@ -41,6 +45,10 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <LangToggle className="hidden sm:flex" />
+          <Link to={account.to} aria-label={account.label} className="flex min-h-11 items-center gap-2 px-1 text-[14px] transition-colors hover:text-gold-deep">
+            <UserIcon />
+            <span className="hidden md:inline">{account.label}</span>
+          </Link>
           <Link to="/quote" className="hidden rounded-full border border-gold bg-gold px-5 py-2.5 text-[13.5px] font-medium text-carbon transition-colors hover:bg-transparent md:inline-block">
             {t('nav.cta')}
           </Link>
@@ -63,9 +71,20 @@ export default function Header() {
         </nav>
         <div className="mt-6 flex items-center justify-between">
           <LangToggle />
+          <Link to={account.to} className="flex min-h-11 items-center gap-2 text-[15px]"><UserIcon />{account.label}</Link>
           <Link to="/quote" className="rounded-full bg-gold px-5 py-3 text-[14px] font-medium text-carbon">{t('nav.cta')}</Link>
         </div>
       </div>
     </header>
+  )
+}
+
+/** Fine-line person icon, drawn with the same hairline weight as the brand rules. */
+function UserIcon() {
+  return (
+    <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
+      <circle cx="12" cy="8.5" r="3.8" />
+      <path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6" />
+    </svg>
   )
 }

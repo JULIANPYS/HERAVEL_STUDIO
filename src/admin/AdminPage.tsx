@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '../supabase'
 import { adminList, DEMO } from '../content/store'
@@ -7,11 +8,12 @@ import CrudTab from './CrudTab'
 import MessagesTab from './MessagesTab'
 import SettingsTab from './SettingsTab'
 import PricingTab from './PricingTab'
+import ClientsTab from './ClientsTab'
 import { blogCfg, faqCfg, legalCfg, servicesCfg, testimonialsCfg } from './configs'
 import { galleryCfg } from './galleryConfig'
 
 type Gate = 'loading' | 'signedOut' | 'notAdmin' | 'admin' | 'demo'
-const tabs = ['messages', 'services', 'gallery', 'testimonials', 'blog', 'faq', 'legal', 'settings', 'prices'] as const
+const tabs = ['messages', 'clients', 'services', 'gallery', 'testimonials', 'blog', 'faq', 'legal', 'settings', 'prices'] as const
 type Tab = (typeof tabs)[number]
 const TAB_KEY = 'heravel-admin-tab'
 
@@ -81,6 +83,7 @@ export default function AdminPage() {
         {gate === 'notAdmin' ? (
           <>
             <p className="mt-4 text-center text-carbon/70">{t('admin.notAdmin')}</p>
+            <Link to="/portal" className="mx-auto mt-6 grid min-h-12 max-w-[260px] place-items-center rounded-full bg-carbon text-[15px] font-medium text-ivory">{t('nav.portal')}</Link>
             <button type="button" onClick={() => supabase?.auth.signOut()} className="mx-auto mt-6 block min-h-11 text-[14px] font-medium text-gold-deep underline underline-offset-4">{t('admin.signOut')}</button>
           </>
         ) : (
@@ -89,6 +92,7 @@ export default function AdminPage() {
             <div><label htmlFor="a-pass" className="block text-[13px] font-medium text-carbon/70">{t('admin.password')}</label><input id="a-pass" name="password" type="password" autoComplete="current-password" required className="field" /></div>
             {msg && <p role="alert" className="text-[14px] text-[#9a3b2f]">{msg}</p>}
             <button type="submit" disabled={busy} className="min-h-12 rounded-full bg-carbon text-[15px] font-medium text-ivory transition-colors hover:bg-sage-deep disabled:opacity-60">{t('admin.signIn')}</button>
+            <Link to="/login?forgot=1" className="text-center text-[13.5px] text-gold-deep underline underline-offset-4">{t('auth.forgot')}</Link>
             {DEMO && <button type="button" onClick={() => setGate('demo')} className="min-h-11 rounded-full border border-gold text-[14px] font-medium text-gold-deep">{t('admin.demo')}</button>}
           </form>
         )}
@@ -98,6 +102,7 @@ export default function AdminPage() {
 
   const body: Record<Tab, ReactNode> = {
     messages: <MessagesTab onCount={setUnread} />,
+    clients: <ClientsTab />,
     services: <CrudTab cfg={servicesCfg} />,
     gallery: <CrudTab cfg={galleryCfg} />,
     testimonials: <CrudTab cfg={testimonialsCfg} />,

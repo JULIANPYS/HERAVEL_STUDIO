@@ -15,6 +15,11 @@ import FaqPage from './pages/FaqPage'
 const PREVIEW = import.meta.env.VITE_PREVIEW === '1'
 // The admin panel is only downloaded when someone opens /admin.
 const AdminPage = lazy(() => import('./admin/AdminPage'))
+// Client area: sign-in, password and portal are also loaded on demand.
+const LoginPage = lazy(() => import('./pages/LoginPage'))
+const SetPasswordPage = lazy(() => import('./pages/SetPasswordPage'))
+const PortalPage = lazy(() => import('./portal/PortalPage'))
+const wait = <p className="min-h-[80svh] pt-40 text-center text-carbon/60">…</p>
 
 function AppRoutes() {
   return (
@@ -24,7 +29,10 @@ function AppRoutes() {
         <Route path="services" element={<ServicesPage />} />
         <Route path="gallery" element={<GalleryPage />} />
         <Route path="quote" element={<QuotePage />} />
-        <Route path="admin" element={<Suspense fallback={<p className="min-h-[80svh] pt-40 text-center text-carbon/60">…</p>}><AdminPage /></Suspense>} />
+        <Route path="admin" element={<Suspense fallback={wait}><AdminPage /></Suspense>} />
+        <Route path="login" element={<Suspense fallback={wait}><LoginPage /></Suspense>} />
+        <Route path="portal" element={<Suspense fallback={wait}><PortalPage /></Suspense>} />
+        <Route path="portal/password" element={<Suspense fallback={wait}><SetPasswordPage /></Suspense>} />
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="privacy" element={<LegalPage doc="privacy" />} />
