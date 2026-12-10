@@ -13,11 +13,12 @@ npm run preview  # sirve dist/
 
 `npm run build:preview` (solo Linux/macOS) genera `dist-preview/` con rutas por #hash para vistas previas.
 
-## Cloudflare Pages
+## Cloudflare (Workers con archivos estáticos)
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- `public/_redirects` hace que /services, /about y /contact carguen la app (SPA).
+- Build command: `npm run build` · Deploy command: `npx wrangler deploy`
+- `wrangler.jsonc`: sirve `dist/`, y cualquier ruta desconocida devuelve `index.html` (SPA), así /services o /blog/... cargan al recargar.
+- `worker/index.ts`: solo atiende `/api/contact` y usa el código de `functions/api/contact.ts`.
+- Variables: las `VITE_*` van en **Settings > Build > Variables** (se usan al compilar). `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CONTACT_TO_EMAIL` y `RESEND_API_KEY` (como Secret) van en **Settings > Variables and Secrets** (las usa el Worker).
 - Node: 20 o superior
 
 ## Estructura
